@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>炉端 まる八（制作サンプル）</title>
+<meta name="description" content="架空の炉端焼き店「まる八」の制作サンプルページです。実在の店舗ではありません。">
+<meta name="robots" content="noindex">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#F3EADB;--ink:#1F1512;--acc:#B5832F;--sub:#6E5A48;--line:#D9C8AE;--card:#FBF5EA}
+body{font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic UI","Meiryo",sans-serif;background:var(--bg);color:var(--ink);line-height:1.85;font-size:15px;-webkit-text-size-adjust:100%}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+h1,h2,h3,.logo b,.hero p:first-child{font-family:"Hiragino Mincho ProN","Yu Mincho","YuMincho","Noto Serif JP",serif;font-weight:600}
+.bar{background:var(--ink);color:var(--bg);font-size:12px;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 16px}
+.bar a{text-decoration:none}
+.badge{border:1px solid currentColor;padding:1px 8px;letter-spacing:.1em;font-size:11px;white-space:nowrap}
+.site{max-width:1080px;margin:0 auto;padding:18px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.logo small{display:block;font-size:11px;letter-spacing:.2em;color:var(--sub)}
+.logo b{font-size:24px;letter-spacing:.12em}
+nav ul{list-style:none;display:flex;gap:18px;font-size:13px}
+nav a{text-decoration:none}
+.hero{position:relative;max-width:1080px;margin:0 auto}
+.hero img{width:100%;aspect-ratio:16/9;object-fit:cover;background:var(--line)}
+.hero div{position:absolute;inset:auto 0 0 0;padding:28px 20px 22px;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.65))}
+.hero p:first-child{font-size:clamp(22px,5vw,40px);line-height:1.4}
+section{max-width:960px;margin:0 auto;padding:56px 20px}
+h2{font-size:22px;letter-spacing:.14em;margin-bottom:22px;display:flex;align-items:baseline;gap:12px}
+h2 span{font-family:Georgia,"Times New Roman",serif;font-style:italic;font-size:13px;color:var(--acc);letter-spacing:.08em;font-weight:normal}
+.about{display:grid;gap:24px}
+.about img{width:100%;aspect-ratio:4/3;object-fit:cover;background:var(--line)}
+.courses{display:grid;gap:14px}
+.course{background:var(--card);border:1px solid var(--line);padding:18px}
+.course.rec{border:2px solid var(--acc)}
+.course .tag{font-size:11px;background:var(--acc);color:#fff;padding:1px 8px}
+.course h3{font-size:18px;margin:6px 0}
+.course .yen{font-size:22px;font-weight:700}
+.course dl{display:grid;grid-template-columns:5em 1fr;gap:4px 8px;font-size:13.5px;margin-top:10px}
+.course dt{color:var(--sub)}
+.menu{list-style:none}
+.menu li{display:flex;justify-content:space-between;gap:12px;padding:13px 0;border-bottom:1px dashed var(--line)}
+.menu small{display:block;color:var(--sub);font-size:12px}
+.price{white-space:nowrap;font-weight:600}
+.info{width:100%;border-collapse:collapse}
+.info th,.info td{text-align:left;padding:11px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.info th{width:7em;color:var(--sub);font-weight:normal}
+.note{font-size:12.5px;color:var(--sub);margin-top:12px}
+footer{background:var(--ink);color:var(--bg);text-align:center;padding:30px 20px 96px;font-size:12px;line-height:2}
+.fixed{position:fixed;left:0;right:0;bottom:0;padding:10px;background:rgba(31,21,18,.94)}
+.fixed a{display:block;max-width:480px;margin:0 auto;text-align:center;padding:12px;background:var(--acc);color:#fff;text-decoration:none;border-radius:6px;font-weight:600;font-size:14px}
+@media(min-width:720px){.about{grid-template-columns:1fr 1fr;align-items:center}.courses{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:640px){nav{display:none}}
+</style>
+</head>
+<body>
+<div class="bar"><span class="badge">SAMPLE（制作サンプル）</span><a href="../../index.html">← しいなのトップへ戻る</a></div>
+<header class="site">
+  <div class="logo"><small>ROBATAYAKI</small><b>炉端 まる八</b></div>
+  <nav><ul><li><a href="#course">宴会コース</a></li><li><a href="#menu">一品</a></li><li><a href="#hours">営業時間</a></li><li><a href="#access">アクセス</a></li></ul></nav>
+</header>
+<div class="hero">
+  <img src="https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=1400&h=788&q=70" alt="あたたかい照明のカウンター席（イメージ）" width="1400" height="788" fetchpriority="high">
+  <div><p>炭の前で、肩を並べて。</p><p>宴会は最大40名さままで。</p></div>
+</div>
+
+<section id="course">
+  <h2>宴会コース<span>Course</span></h2>
+  <div class="courses">
+    <div class="course">
+      <h3>竹コース</h3><p class="yen">¥3,500</p>
+      <dl><dt>品数</dt><dd>7品</dd><dt>飲み放題</dt><dd>なし（+¥1,500で付けられます）</dd><dt>人数</dt><dd>2名さま〜</dd></dl>
+    </div>
+    <div class="course rec">
+      <span class="tag">いちばん人気</span>
+      <h3>梅コース</h3><p class="yen">¥4,500</p>
+      <dl><dt>品数</dt><dd>8品</dd><dt>飲み放題</dt><dd>2時間付き</dd><dt>人数</dt><dd>4名さま〜</dd></dl>
+    </div>
+    <div class="course">
+      <h3>松コース</h3><p class="yen">¥6,000</p>
+      <dl><dt>品数</dt><dd>10品（金目鯛の炉端焼き）</dd><dt>飲み放題</dt><dd>2.5時間付き</dd><dt>人数</dt><dd>6名さま〜</dd></dl>
+    </div>
+  </div>
+  <p class="note">コースは前日までにご予約ください。価格は税込・お一人さま。</p>
+</section>
+
+<section id="about">
+  <h2>お店について<span>About</span></h2>
+  <div class="about">
+    <img src="https://images.unsplash.com/photo-1579584425555-c3ce17fd4351?auto=format&fit=crop&w=800&h=600&q=65" alt="魚料理（イメージ）" width="800" height="600" loading="lazy">
+    <p>朝、港から届いた魚と野菜を、目の前の炉端でじっくり焼きます。カウンター12席、掘りごたつの座敷は仕切りを外すと最大40名さままで。仕事帰りの一杯から、会社の送別会まで。</p>
+  </div>
+</section>
+
+<section id="menu">
+  <h2>一品料理<span>Menu</span></h2>
+  <ul class="menu">
+    <li><div>ほっけの炉端焼き<small>半身</small></div><span class="price">¥880</span></li>
+    <li><div>帆立のバター醤油</div><span class="price">¥780</span></li>
+    <li><div>焼きおにぎり（2個）</div><span class="price">¥450</span></li>
+    <li><div>季節の野菜焼き盛り合わせ</div><span class="price">¥690</span></li>
+    <li><div>生ビール（中）</div><span class="price">¥600</span></li>
+  </ul>
+  <p class="note">価格はすべて税込です。</p>
+</section>
+
+<section id="hours">
+  <h2>営業時間・定休日<span>Hours</span></h2>
+  <table class="info">
+    <tr><th>営業時間</th><td>17:00〜24:00（L.O. 23:00）</td></tr>
+    <tr><th>定休日</th><td>日曜日（祝前日は営業）</td></tr>
+    <tr><th>席数</th><td>52席（カウンター12・座敷40）</td></tr>
+  </table>
+</section>
+
+<section id="access">
+  <h2>アクセス<span>Access</span></h2>
+  <table class="info">
+    <tr><th>住所</th><td>〒000-0000　しおかぜ市 港町4丁目1-7 2F（架空の住所）</td></tr>
+    <tr><th>電話</th><td>000-0000-0000（架空の番号）</td></tr>
+    <tr><th>最寄り</th><td>しおかぜ駅 東口から徒歩3分</td></tr>
+  </table>
+</section>
+
+<footer>
+  <p>炉端 まる八</p>
+  <p>このページは制作サンプルです。店舗名・住所・電話番号はすべて架空で、実在の店舗ではありません。写真：Unsplash（イメージ）</p>
+  <p><a href="../../index.html">しいなのトップへ戻る</a></p>
+</footer>
+<div class="fixed"><a href="#access">電話で予約する</a></div>
+</body>
+</html>

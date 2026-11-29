@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>パティスリー ミエル（制作サンプル）</title>
+<meta name="description" content="架空の洋菓子店「パティスリー ミエル」の制作サンプルページです。実在の店舗ではありません。">
+<meta name="robots" content="noindex">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#FBF1F0;--ink:#3B2A2A;--acc:#C77B8B;--sub:#8A6A6A;--line:#EED8D6;--card:#FFFAF9}
+body{font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic UI","Meiryo",sans-serif;background:var(--bg);color:var(--ink);line-height:1.85;font-size:15px;-webkit-text-size-adjust:100%}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+h1,h2,.logo b,.hero p:first-child{font-family:"Hiragino Mincho ProN","Yu Mincho","YuMincho","Noto Serif JP",serif;font-weight:600}
+.bar{background:var(--ink);color:var(--bg);font-size:12px;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 16px}
+.bar a{text-decoration:none}
+.badge{border:1px solid currentColor;padding:1px 8px;letter-spacing:.1em;font-size:11px;white-space:nowrap}
+.site{max-width:1080px;margin:0 auto;padding:18px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.logo small{display:block;font-size:11px;letter-spacing:.2em;color:var(--acc)}
+.logo b{font-size:24px;letter-spacing:.12em}
+nav ul{list-style:none;display:flex;gap:18px;font-size:13px}
+nav a{text-decoration:none}
+.hero{position:relative;max-width:1080px;margin:0 auto}
+.hero img{width:100%;aspect-ratio:16/9;object-fit:cover;background:var(--line)}
+.hero div{position:absolute;inset:auto 0 0 0;padding:28px 20px 22px;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.55))}
+.hero p:first-child{font-size:clamp(22px,5vw,40px);line-height:1.4}
+.deadline{max-width:880px;margin:28px auto 0;padding:0 20px}
+.deadline div{background:var(--acc);color:#fff;padding:16px 18px;text-align:center}
+.deadline b{font-size:clamp(18px,4.4vw,24px);display:block}
+.deadline span{font-size:13px}
+section{max-width:880px;margin:0 auto;padding:56px 20px}
+h2{font-size:22px;letter-spacing:.14em;margin-bottom:22px;display:flex;align-items:baseline;gap:12px}
+h2 span{font-family:Georgia,"Times New Roman",serif;font-style:italic;font-size:13px;color:var(--acc);letter-spacing:.08em;font-weight:normal}
+.about{display:grid;gap:24px}
+.about img{width:100%;aspect-ratio:4/3;object-fit:cover;background:var(--line)}
+.menu{list-style:none}
+.menu li{display:flex;justify-content:space-between;gap:12px;padding:13px 0;border-bottom:1px dashed var(--line)}
+.menu small{display:block;color:var(--sub);font-size:12px}
+.menu-h{font-size:14px;color:var(--acc);letter-spacing:.12em;margin:24px 0 4px}
+.price{white-space:nowrap;font-weight:600}
+.info{width:100%;border-collapse:collapse}
+.info th,.info td{text-align:left;padding:11px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.info th{width:7em;color:var(--sub);font-weight:normal}
+.note{font-size:12.5px;color:var(--sub);margin-top:12px}
+footer{background:var(--ink);color:var(--bg);text-align:center;padding:30px 20px;font-size:12px;line-height:2}
+@media(min-width:720px){.about{grid-template-columns:1fr 1fr;align-items:center}}
+@media(max-width:640px){nav{display:none}}
+</style>
+</head>
+<body>
+<div class="bar"><span class="badge">SAMPLE（制作サンプル）</span><a href="../../index.html">← しいなのトップへ戻る</a></div>
+<header class="site">
+  <div class="logo"><small>PÂTISSERIE</small><b>パティスリー ミエル</b></div>
+  <nav><ul><li><a href="#order">ご予約</a></li><li><a href="#menu">メニュー</a></li><li><a href="#hours">営業時間</a></li><li><a href="#access">アクセス</a></li></ul></nav>
+</header>
+<div class="hero">
+  <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=1400&h=788&q=70" alt="チョコレートケーキ（イメージ）" width="1400" height="788" fetchpriority="high">
+  <div><p>特別な日に、ひとつだけのケーキを。</p><p>はちみつを使った焼き菓子と、デコレーションケーキの店。</p></div>
+</div>
+
+<div class="deadline" id="order"><div><b>誕生日ケーキは、3日前までにご予約ください</b><span>お名前入りプレート・ろうそくは無料です（お電話・店頭で受付）</span></div></div>
+
+<section id="about">
+  <h2>お店について<span>About</span></h2>
+  <div class="about">
+    <img src="https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?auto=format&fit=crop&w=800&h=600&q=65" alt="デコレーションケーキ（イメージ）" width="800" height="600" loading="lazy">
+    <p>「ミエル」はフランス語ではちみつのこと。生地には近くの養蜂場のはちみつを使い、甘さは控えめに仕上げています。ショーケースのケーキは毎朝12種類ほど。夕方には売り切れることもあります。</p>
+  </div>
+</section>
+
+<section id="menu">
+  <h2>メニュー<span>Menu</span></h2>
+  <p class="menu-h">DECORATION CAKE（要予約）</p>
+  <ul class="menu">
+    <li><div>苺のショートケーキ<small>4号（2〜4名）</small></div><span class="price">¥3,200</span></li>
+    <li><div>苺のショートケーキ<small>5号（4〜6名）</small></div><span class="price">¥4,200</span></li>
+    <li><div>ガトーショコラ<small>5号</small></div><span class="price">¥3,800</span></li>
+  </ul>
+  <p class="menu-h">PETIT GÂTEAU</p>
+  <ul class="menu">
+    <li><div>はちみつのモンブラン</div><span class="price">¥560</span></li>
+    <li><div>ミエルのプリン</div><span class="price">¥380</span></li>
+    <li><div>焼き菓子詰め合わせ<small>10個入り・ギフト箱</small></div><span class="price">¥2,400</span></li>
+  </ul>
+  <p class="note">価格はすべて税込です。</p>
+</section>
+
+<section id="hours">
+  <h2>営業時間・定休日<span>Hours</span></h2>
+  <table class="info">
+    <tr><th>営業時間</th><td>10:00〜19:00（売り切れ次第終了）</td></tr>
+    <tr><th>定休日</th><td>火曜日・水曜日</td></tr>
+    <tr><th>ご予約</th><td>お電話は 10:00〜18:00</td></tr>
+  </table>
+</section>
+
+<section id="access">
+  <h2>アクセス<span>Access</span></h2>
+  <table class="info">
+    <tr><th>住所</th><td>〒000-0000　はなぞの市 桜台3丁目2-1（架空の住所）</td></tr>
+    <tr><th>電話</th><td>000-0000-0000（架空の番号）</td></tr>
+    <tr><th>最寄り</th><td>はなぞの駅 西口から徒歩4分。店舗前に駐車2台。</td></tr>
+  </table>
+</section>
+
+<footer>
+  <p>パティスリー ミエル</p>
+  <p>このページは制作サンプルです。店舗名・住所・電話番号はすべて架空で、実在の店舗ではありません。写真：Unsplash（イメージ）</p>
+  <p><a href="../../index.html">しいなのトップへ戻る</a></p>
+</footer>
+</body>
+</html>

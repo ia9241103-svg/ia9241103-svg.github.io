@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>喫茶 こもれび（制作サンプル）</title>
+<meta name="description" content="架空の喫茶店「こもれび」の制作サンプルページです。実在の店舗ではありません。">
+<meta name="robots" content="noindex">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#F6F0E6;--ink:#3A2E24;--acc:#5E7A62;--sub:#8A6A4F;--line:#E0D3C0;--card:#FFFCF6}
+body{font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic UI","Meiryo",sans-serif;background:var(--bg);color:var(--ink);line-height:1.85;font-size:15px;-webkit-text-size-adjust:100%}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+h1,h2,.logo b,.hero p:first-child{font-family:"Hiragino Mincho ProN","Yu Mincho","YuMincho","Noto Serif JP",serif;font-weight:600}
+.bar{background:var(--acc);color:#fff;font-size:12px;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 16px}
+.bar a{text-decoration:none}
+.badge{border:1px solid currentColor;padding:1px 8px;letter-spacing:.1em;font-size:11px;white-space:nowrap}
+.site{max-width:1080px;margin:0 auto;padding:18px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.logo small{display:block;font-size:11px;letter-spacing:.2em;color:var(--sub)}
+.logo b{font-size:24px;letter-spacing:.12em}
+nav ul{list-style:none;display:flex;gap:18px;font-size:13px}
+nav a{text-decoration:none}
+.hero{position:relative;max-width:1080px;margin:0 auto}
+.hero img{width:100%;aspect-ratio:16/9;object-fit:cover;background:var(--line)}
+.hero div{position:absolute;inset:auto 0 0 0;padding:28px 20px 22px;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.55))}
+.hero p:first-child{font-size:clamp(22px,5vw,40px);line-height:1.4}
+section{max-width:880px;margin:0 auto;padding:56px 20px}
+h2{font-size:22px;letter-spacing:.14em;margin-bottom:22px;display:flex;align-items:baseline;gap:12px}
+h2 span{font-family:Georgia,"Times New Roman",serif;font-style:italic;font-size:13px;color:var(--acc);letter-spacing:.08em;font-weight:normal}
+.about,.weekly{display:grid;gap:24px}
+.about img,.weekly img{width:100%;aspect-ratio:4/3;object-fit:cover;background:var(--line)}
+.weekly{background:var(--card);padding:18px;border:1px solid var(--line)}
+.weekly .lbl{display:inline-block;background:var(--acc);color:#fff;font-size:12px;padding:2px 10px;margin-bottom:8px}
+.weekly h3{font-size:19px;margin-bottom:6px}
+.menu{list-style:none}
+.menu li{display:flex;justify-content:space-between;gap:12px;padding:13px 0;border-bottom:1px dashed var(--line)}
+.menu small{display:block;color:var(--sub);font-size:12px}
+.menu-h{font-size:14px;color:var(--acc);letter-spacing:.12em;margin:24px 0 4px}
+.price{white-space:nowrap;font-weight:600}
+.info{width:100%;border-collapse:collapse}
+.info th,.info td{text-align:left;padding:11px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.info th{width:7em;color:var(--sub);font-weight:normal}
+.note{font-size:12.5px;color:var(--sub);margin-top:12px}
+footer{background:var(--ink);color:var(--bg);text-align:center;padding:30px 20px;font-size:12px;line-height:2}
+@media(min-width:720px){.about,.weekly{grid-template-columns:1fr 1fr;align-items:center}}
+@media(max-width:640px){nav{display:none}}
+</style>
+</head>
+<body>
+<div class="bar"><span class="badge">SAMPLE（制作サンプル）</span><a href="../../index.html">← しいなのトップへ戻る</a></div>
+<header class="site">
+  <div class="logo"><small>COFFEE &amp; CAKE</small><b>喫茶 こもれび</b></div>
+  <nav><ul><li><a href="#weekly">今週のケーキ</a></li><li><a href="#menu">メニュー</a></li><li><a href="#hours">営業時間</a></li><li><a href="#access">アクセス</a></li></ul></nav>
+</header>
+<div class="hero">
+  <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=1400&h=788&q=70" alt="木の温もりのある店内（イメージ）" width="1400" height="788" fetchpriority="high">
+  <div><p>木漏れ日の席で、一杯ずつ。</p><p>ハンドドリップの珈琲と、手づくりのケーキ。</p></div>
+</div>
+
+<section id="weekly">
+  <h2>今週のケーキ<span>This Week</span></h2>
+  <div class="weekly">
+    <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=800&h=600&q=65" alt="今週のケーキ（イメージ）" width="800" height="600" loading="lazy">
+    <div>
+      <span class="lbl">11/25〜12/1</span>
+      <h3>ガトーショコラ</h3>
+      <p>しっとり濃いめ。深煎りのブレンドとよく合います。数に限りがあるので、なくなり次第終了です。</p>
+      <p class="price" style="margin-top:8px">¥580　／　ドリンクセット ¥1,050</p>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <h2>お店について<span>About</span></h2>
+  <div class="about">
+    <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=800&h=600&q=65" alt="淹れたての珈琲（イメージ）" width="800" height="600" loading="lazy">
+    <p>住宅街の角にある、14席の小さな喫茶店です。豆は店で週に二回焙煎しています。本を読む人、ぼんやりする人、どちらも歓迎。お一人さまが多い店です。</p>
+  </div>
+</section>
+
+<section id="menu">
+  <h2>メニュー<span>Menu</span></h2>
+  <p class="menu-h">DRINK</p>
+  <ul class="menu">
+    <li><div>こもれびブレンド<small>中深煎り・おかわり半額</small></div><span class="price">¥520</span></li>
+    <li><div>深煎りブレンド</div><span class="price">¥550</span></li>
+    <li><div>カフェオレ<small>ホット／アイス</small></div><span class="price">¥600</span></li>
+    <li><div>自家製レモネード</div><span class="price">¥580</span></li>
+  </ul>
+  <p class="menu-h">FOOD</p>
+  <ul class="menu">
+    <li><div>厚切りトースト<small>バター・はちみつ</small></div><span class="price">¥480</span></li>
+    <li><div>たまごサンド</div><span class="price">¥750</span></li>
+    <li><div>モーニングセット<small>11時まで・ドリンク代＋¥200</small></div><span class="price">＋¥200</span></li>
+  </ul>
+  <p class="note">価格はすべて税込です。</p>
+</section>
+
+<section id="hours">
+  <h2>営業時間・定休日<span>Hours</span></h2>
+  <table class="info">
+    <tr><th>営業時間</th><td>8:00〜18:00（L.O. 17:30）</td></tr>
+    <tr><th>定休日</th><td>月曜日・第2日曜日</td></tr>
+    <tr><th>席数</th><td>14席（全席禁煙）</td></tr>
+  </table>
+</section>
+
+<section id="access">
+  <h2>アクセス<span>Access</span></h2>
+  <table class="info">
+    <tr><th>住所</th><td>〒000-0000　みどり野市 若葉町1丁目3-12（架空の住所）</td></tr>
+    <tr><th>電話</th><td>000-0000-0000（架空の番号）</td></tr>
+    <tr><th>最寄り</th><td>みどり野駅 北口から徒歩7分。公園の向かいです。</td></tr>
+  </table>
+</section>
+
+<footer>
+  <p>喫茶 こもれび</p>
+  <p>このページは制作サンプルです。店舗名・住所・電話番号はすべて架空で、実在の店舗ではありません。写真：Unsplash（イメージ）</p>
+  <p><a href="../../index.html">しいなのトップへ戻る</a></p>
+</footer>
+</body>
+</html>

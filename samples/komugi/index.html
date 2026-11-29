@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>パン工房 こむぎの朝（制作サンプル）</title>
+<meta name="description" content="架空のパン屋「こむぎの朝」の制作サンプルページです。実在の店舗ではありません。">
+<meta name="robots" content="noindex">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#F4E9D4;--ink:#4A3424;--acc:#C08A3E;--sub:#7D6450;--line:#E0CFAF;--card:#FBF4E6}
+body{font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic UI","Meiryo",sans-serif;background:var(--bg);color:var(--ink);line-height:1.85;font-size:15px;-webkit-text-size-adjust:100%}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+h1,h2,.logo b,.hero p:first-child{font-family:"Hiragino Mincho ProN","Yu Mincho","YuMincho","Noto Serif JP",serif;font-weight:600}
+.bar{background:var(--ink);color:var(--bg);font-size:12px;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 16px}
+.bar a{text-decoration:none}
+.badge{border:1px solid currentColor;padding:1px 8px;letter-spacing:.1em;font-size:11px;white-space:nowrap}
+.site{max-width:1080px;margin:0 auto;padding:18px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.logo small{display:block;font-size:11px;letter-spacing:.2em;color:var(--sub)}
+.logo b{font-size:24px;letter-spacing:.12em}
+nav ul{list-style:none;display:flex;gap:18px;font-size:13px}
+nav a{text-decoration:none}
+.hero{position:relative;max-width:1080px;margin:0 auto}
+.hero img{width:100%;aspect-ratio:16/9;object-fit:cover;background:var(--line)}
+.hero div{position:absolute;inset:auto 0 0 0;padding:28px 20px 22px;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.6))}
+.hero p:first-child{font-size:clamp(22px,5vw,40px);line-height:1.4}
+section{max-width:880px;margin:0 auto;padding:56px 20px}
+h2{font-size:22px;letter-spacing:.14em;margin-bottom:22px;display:flex;align-items:baseline;gap:12px}
+h2 span{font-family:Georgia,"Times New Roman",serif;font-style:italic;font-size:13px;color:var(--acc);letter-spacing:.08em;font-weight:normal}
+.bake{width:100%;border-collapse:collapse;background:var(--card)}
+.bake th,.bake td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line)}
+.bake th{width:5.5em;font-size:18px;color:var(--acc)}
+.bake .out{color:var(--sub)}
+.bake .out td span{text-decoration:line-through}
+.bake em{font-style:normal;font-size:12px;background:var(--ink);color:var(--bg);padding:1px 8px;margin-left:6px}
+.about{display:grid;gap:24px}
+.about img{width:100%;aspect-ratio:4/3;object-fit:cover;background:var(--line)}
+.menu{list-style:none}
+.menu li{display:flex;justify-content:space-between;gap:12px;padding:13px 0;border-bottom:1px dashed var(--line)}
+.menu small{display:block;color:var(--sub);font-size:12px}
+.price{white-space:nowrap;font-weight:600}
+.info{width:100%;border-collapse:collapse}
+.info th,.info td{text-align:left;padding:11px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.info th{width:7em;color:var(--sub);font-weight:normal}
+.note{font-size:12.5px;color:var(--sub);margin-top:12px}
+footer{background:var(--ink);color:var(--bg);text-align:center;padding:30px 20px 96px;font-size:12px;line-height:2}
+.fixed{position:fixed;left:0;right:0;bottom:0;display:flex;gap:8px;padding:10px;background:rgba(244,233,212,.95);border-top:1px solid var(--line)}
+.fixed a{flex:1;text-align:center;padding:11px;background:var(--ink);color:#fff;text-decoration:none;border-radius:6px;font-weight:600;font-size:14px}
+.fixed a+a{background:var(--acc)}
+@media(min-width:720px){.about{grid-template-columns:1fr 1fr;align-items:center}}
+@media(max-width:640px){nav{display:none}}
+</style>
+</head>
+<body>
+<div class="bar"><span class="badge">SAMPLE（制作サンプル）</span><a href="../../index.html">← しいなのトップへ戻る</a></div>
+<header class="site">
+  <div class="logo"><small>BAKERY</small><b>パン工房 こむぎの朝</b></div>
+  <nav><ul><li><a href="#bake">焼き上がり</a></li><li><a href="#menu">メニュー</a></li><li><a href="#hours">営業時間</a></li><li><a href="#access">アクセス</a></li></ul></nav>
+</header>
+<div class="hero">
+  <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=1400&h=788&q=70" alt="焼きたてのパン（イメージ）" width="1400" height="788" fetchpriority="high">
+  <div><p>朝7時、最初の食パンが焼けます。</p><p>国産小麦と天然酵母の、町のパン屋。</p></div>
+</div>
+
+<section id="bake">
+  <h2>今日の焼き上がり<span>Today</span></h2>
+  <table class="bake">
+    <tr><th>7:30</th><td>角食パン・塩パン</td></tr>
+    <tr><th>10:00</th><td>カレーパン・あんバター</td></tr>
+    <tr class="out"><th>13:00</th><td><span>角食パン（2回目）</span><em>本日分終了</em></td></tr>
+    <tr><th>15:00</th><td>バゲット・クロワッサン</td></tr>
+  </table>
+  <p class="note">売り切れた回には線が入ります。取り置きはお電話で（前日まで）。</p>
+</section>
+
+<section id="about">
+  <h2>お店について<span>About</span></h2>
+  <div class="about">
+    <img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=800&h=600&q=65" alt="クロワッサン（イメージ）" width="800" height="600" loading="lazy">
+    <p>夫婦ふたりで営む、小さなパン屋です。生地は前の晩に仕込み、ひと晩ゆっくり発酵させてから焼いています。食パンは一日2回。耳までやわらかいと言っていただけるのが自慢です。</p>
+  </div>
+</section>
+
+<section id="menu">
+  <h2>メニュー<span>Menu</span></h2>
+  <ul class="menu">
+    <li><div>こむぎの角食パン<small>1斤</small></div><span class="price">¥420</span></li>
+    <li><div>塩パン</div><span class="price">¥160</span></li>
+    <li><div>カレーパン<small>揚げたて</small></div><span class="price">¥240</span></li>
+    <li><div>あんバター</div><span class="price">¥260</span></li>
+    <li><div>クロワッサン</div><span class="price">¥230</span></li>
+    <li><div>バゲット</div><span class="price">¥350</span></li>
+  </ul>
+  <p class="note">価格はすべて税込です。</p>
+</section>
+
+<section id="hours">
+  <h2>営業時間・定休日<span>Hours</span></h2>
+  <table class="info">
+    <tr><th>営業時間</th><td>7:00〜17:00（売り切れ次第終了）</td></tr>
+    <tr><th>定休日</th><td>月曜日・火曜日</td></tr>
+  </table>
+</section>
+
+<section id="access">
+  <h2>アクセス<span>Access</span></h2>
+  <table class="info">
+    <tr><th>住所</th><td>〒000-0000　こがね市 麦野2丁目14-3（架空の住所）</td></tr>
+    <tr><th>電話</th><td>000-0000-0000（架空の番号）</td></tr>
+    <tr><th>最寄り</th><td>こがね駅から徒歩6分。小学校の通り沿いです。</td></tr>
+  </table>
+</section>
+
+<footer>
+  <p>パン工房 こむぎの朝</p>
+  <p>このページは制作サンプルです。店舗名・住所・電話番号はすべて架空で、実在の店舗ではありません。写真：Unsplash（イメージ）</p>
+  <p><a href="../../index.html">しいなのトップへ戻る</a></p>
+</footer>
+<div class="fixed"><a href="#access">電話で取り置き</a><a href="#access">地図を見る</a></div>
+</body>
+</html>

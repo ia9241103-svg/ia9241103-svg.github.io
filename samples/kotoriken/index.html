@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>洋食 ことり軒（制作サンプル）</title>
+<meta name="description" content="架空の洋食店「ことり軒」の制作サンプルページです。実在の店舗ではありません。">
+<meta name="robots" content="noindex">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#FBF6EE;--ink:#2B1D14;--acc:#E3B04B;--btn:#2B1D14;--sub:#7A6656;--line:#E4D6C3;--card:#FFFDF8}
+body{font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic UI","Meiryo",sans-serif;background:var(--bg);color:var(--ink);line-height:1.85;font-size:15px;-webkit-text-size-adjust:100%}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+h1,h2,.logo b,.hero p:first-child{font-family:"Hiragino Mincho ProN","Yu Mincho","YuMincho","Noto Serif JP",serif;font-weight:600}
+.bar{background:var(--ink);color:var(--bg);font-size:12px;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 16px}
+.bar a{text-decoration:none}
+.badge{border:1px solid currentColor;padding:1px 8px;letter-spacing:.1em;font-size:11px;white-space:nowrap}
+.site{max-width:1080px;margin:0 auto;padding:18px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.logo small{display:block;font-size:11px;letter-spacing:.2em;color:var(--sub)}
+.logo b{font-size:24px;letter-spacing:.12em}
+nav ul{list-style:none;display:flex;gap:18px;font-size:13px}
+nav a{text-decoration:none}
+.status{max-width:1080px;margin:0 auto 12px;padding:0 20px}
+.status p{background:var(--card);border-left:4px solid var(--acc);padding:10px 14px;font-size:14px}
+.status b{color:#8a5a00}
+.hero{position:relative;max-width:1080px;margin:0 auto}
+.hero img{width:100%;aspect-ratio:16/9;object-fit:cover;background:var(--line)}
+.hero div{position:absolute;inset:auto 0 0 0;padding:28px 20px 22px;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.62))}
+.hero p:first-child{font-size:clamp(22px,5vw,40px);line-height:1.4}
+section{max-width:880px;margin:0 auto;padding:56px 20px}
+h2{font-size:22px;letter-spacing:.14em;margin-bottom:22px;display:flex;align-items:baseline;gap:12px}
+h2 span{font-family:Georgia,"Times New Roman",serif;font-style:italic;font-size:13px;color:var(--sub);letter-spacing:.08em;font-weight:normal}
+.about{display:grid;gap:24px}
+.about img{width:100%;aspect-ratio:4/3;object-fit:cover;background:var(--line)}
+.menu{list-style:none}
+.menu li{display:flex;justify-content:space-between;gap:12px;padding:13px 0;border-bottom:1px dashed var(--line)}
+.menu small{display:block;color:var(--sub);font-size:12px}
+.price{white-space:nowrap;font-weight:600}
+.info{width:100%;border-collapse:collapse}
+.info th,.info td{text-align:left;padding:11px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.info th{width:7em;color:var(--sub);font-weight:normal}
+.note{font-size:12.5px;color:var(--sub);margin-top:12px}
+.pick{background:var(--card);padding:14px 16px;margin-bottom:18px;font-size:14px}
+footer{background:var(--ink);color:var(--bg);text-align:center;padding:30px 20px 96px;font-size:12px;line-height:2}
+.fixed{position:fixed;left:0;right:0;bottom:0;display:flex;gap:8px;padding:10px;background:rgba(251,246,238,.94);border-top:1px solid var(--line)}
+.fixed a{flex:1;text-align:center;padding:11px;background:var(--btn);color:#fff;text-decoration:none;border-radius:6px;font-weight:600;font-size:14px}
+.fixed a+a{background:var(--acc);color:var(--ink)}
+@media(min-width:720px){.about{grid-template-columns:1fr 1fr;align-items:center}}
+@media(max-width:640px){nav{display:none}}
+</style>
+</head>
+<body>
+<div class="bar"><span class="badge">SAMPLE（制作サンプル）</span><a href="../../index.html">← しいなのトップへ戻る</a></div>
+<header class="site">
+  <div class="logo"><small>WESTERN-STYLE KITCHEN</small><b>洋食 ことり軒</b></div>
+  <nav><ul><li><a href="#about">お店について</a></li><li><a href="#menu">メニュー</a></li><li><a href="#hours">営業時間</a></li><li><a href="#access">アクセス</a></li></ul></nav>
+</header>
+<div class="status"><p><b>● 営業中</b>　昼の部 11:30〜15:00（L.O. 14:30）／ 夜の部は 17:30 から</p></div>
+<div class="hero">
+  <img src="https://images.unsplash.com/photo-1600891964092-4316c288032e?auto=format&fit=crop&w=1400&h=788&q=70" alt="鉄板で焼き上げたハンバーグ（イメージ）" width="1400" height="788" fetchpriority="high">
+  <div><p>オムライスと、ハンバーグ。</p><p>商店街の一本裏で、毎日の洋食を。</p></div>
+</div>
+
+<section id="about">
+  <h2>お店について<span>About</span></h2>
+  <div class="about">
+    <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=800&h=600&q=65" alt="落ち着いた照明の店内（イメージ）" width="800" height="600" loading="lazy">
+    <div>
+      <p>デミグラスソースは、牛すじと香味野菜を三日かけて煮込んだもの。卵はふんわり、ケチャップライスは少し甘め。昔ながらの味を、気取らずに出す店です。</p>
+      <p class="note">子ども用の椅子・取り皿あり。ベビーカーのまま入れます（テーブル席4卓）。</p>
+    </div>
+  </div>
+</section>
+
+<section id="menu">
+  <h2>メニュー<span>Menu</span></h2>
+  <p class="pick">はじめての方には、まずオムライスを。</p>
+  <ul class="menu">
+    <li><div>ことり軒のオムライス<small>デミグラスソース／サラダ付き</small></div><span class="price">¥1,100</span></li>
+    <li><div>煮込みハンバーグ<small>200g・ライスまたはパン付き</small></div><span class="price">¥1,350</span></li>
+    <li><div>海老フライ（3本）<small>自家製タルタルソース</small></div><span class="price">¥1,480</span></li>
+    <li><div>ビーフシチュー<small>夜の部のみ</small></div><span class="price">¥1,800</span></li>
+    <li><div>お子さまプレート<small>小学生以下</small></div><span class="price">¥750</span></li>
+  </ul>
+  <p class="note">価格はすべて税込です。</p>
+</section>
+
+<section id="hours">
+  <h2>営業時間・定休日<span>Hours</span></h2>
+  <table class="info">
+    <tr><th>昼の部</th><td>11:30〜15:00（L.O. 14:30）</td></tr>
+    <tr><th>夜の部</th><td>17:30〜21:00（L.O. 20:30）</td></tr>
+    <tr><th>定休日</th><td>水曜日・第3火曜日</td></tr>
+    <tr><th>席数</th><td>24席（カウンター6・テーブル18）</td></tr>
+  </table>
+</section>
+
+<section id="access">
+  <h2>アクセス<span>Access</span></h2>
+  <table class="info">
+    <tr><th>住所</th><td>〒000-0000　ひだまり市 本町2丁目8-5（架空の住所）</td></tr>
+    <tr><th>電話</th><td>000-0000-0000（架空の番号）</td></tr>
+    <tr><th>最寄り</th><td>ひだまり駅 南口から徒歩5分。本町商店街の一本裏です。</td></tr>
+  </table>
+</section>
+
+<footer>
+  <p>洋食 ことり軒</p>
+  <p>このページは制作サンプルです。店舗名・住所・電話番号はすべて架空で、実在の店舗ではありません。写真：Unsplash（イメージ）</p>
+  <p><a href="../../index.html">しいなのトップへ戻る</a></p>
+</footer>
+<div class="fixed"><a href="#access">電話する</a><a href="#access">地図を見る</a></div>
+</body>
+</html>
