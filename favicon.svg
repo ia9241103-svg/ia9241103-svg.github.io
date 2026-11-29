@@ -1,1 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#E4572E"/><text x="32" y="44" font-size="34" font-family="sans-serif" font-weight="bold" fill="#ffffff" text-anchor="middle">食</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>食べちゃん</title>
+  <rect width="64" height="64" rx="14" fill="#F5F0E8"/>
+  <rect x="3.5" y="3.5" width="57" height="57" rx="11" fill="none" stroke="#1D1814" stroke-opacity=".14" stroke-width="1"/>
+  <circle cx="32" cy="24" r="10" fill="#C2412A"/>
+  <path d="M11 34.5h42c0 10.8-9.4 18.5-21 18.5S11 45.3 11 34.5z" fill="#1D1814"/>
+  <rect x="9" y="32" width="46" height="3" rx="1.5" fill="#1D1814"/>
+</svg>

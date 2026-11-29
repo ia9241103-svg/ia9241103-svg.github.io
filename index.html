@@ -4,19 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>食べちゃん｜飲食店専門 ホームページ・LP制作</title>
-<meta name="description" content="飲食店専門のホームページ・LP制作「食べちゃん」。ラーメン、カフェ、居酒屋、焼肉、ベーカリー、スイーツ。業態ごとの設計で、スマホの一画面から来店につながるサイトをつくります。買い切り制・月額料金なし。">
+<meta name="description" content="飲食店のホームページ・LPだけを作っている「食べちゃん」。営業時間、場所、看板メニュー、電話と地図のボタン。スマホで開いた最初の画面で、行くかどうか決められるページにします。買い切り制・月額料金なし。">
 <meta name="theme-color" content="#F5F0E8">
 <meta property="og:type" content="website">
 <meta property="og:title" content="食べちゃん｜飲食店専門 ホームページ・LP制作">
-<meta property="og:description" content="業態ごとの設計で、スマホの一画面から来店につながるサイトを。買い切り制・月額料金なし。">
-<meta property="og:image" content="https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&w=1200&h=630&q=75">
+<meta property="og:description" content="「今日やってる？」「どこ？」に、スマホの最初の画面で答えるページ。飲食店専門。買い切り制・月額料金なし。">
+<meta property="og:image" content="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1200&h=630&q=75">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://images.unsplash.com" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&display=swap">
-<link rel="preload" as="image" href="https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&w=900&q=70">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23C2412A'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='%23fff' font-family='serif'%3E食%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <noscript><style>.rv{opacity:1!important;transform:none!important}</style></noscript>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"ProfessionalService","name":"食べちゃん","description":"飲食店専門のホームページ・LP制作サービス","areaServed":"JP","email":"ia9241103@gmail.com","serviceType":["ホームページ制作","LP制作","サイトリニューアル","更新代行"]}
@@ -96,6 +95,9 @@ h1,h2,h3{font-family:var(--serif);font-weight:600;letter-spacing:.06em;line-heig
 .hero-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(200deg,transparent 40%,rgba(23,19,16,.45))}
 .cap{position:absolute;z-index:2;font-size:10px;letter-spacing:.22em;font-weight:600;background:var(--white);color:var(--ink);padding:4px 10px}
 .hero-photo .cap{right:12px;bottom:12px}
+.ph-art{position:absolute;inset:0;background:radial-gradient(120% 90% at 85% 10%,#3a2a21,transparent 60%),linear-gradient(165deg,#2a1f19,var(--sumi));color:var(--paper)}
+.ph-art i{position:absolute;right:calc(9% + 52px);top:12%;width:min(38%,200px);aspect-ratio:1;border-radius:50%;background:var(--red);box-shadow:0 0 90px 14px rgba(194,65,42,.22)}
+.ph-art b{position:absolute;right:9%;top:12%;writing-mode:vertical-rl;font-family:var(--serif);font-weight:600;font-size:clamp(22px,3vw,34px);letter-spacing:.4em;line-height:1}
 .vtext{position:absolute;right:-4px;top:8px;writing-mode:vertical-rl;font-family:var(--serif);font-size:12px;letter-spacing:.5em;color:var(--mute);display:none}
 
 /* phone mock */
@@ -105,6 +107,7 @@ h1,h2,h3{font-family:var(--serif);font-weight:600;letter-spacing:.06em;line-heig
 .scr-top b{font-family:var(--serif);font-size:12px;letter-spacing:.18em}
 .scr-hero{position:relative;height:150px;background:linear-gradient(135deg,#a2502c,#3a2014)}
 .scr-hero img{width:100%;height:100%;object-fit:cover}
+.scr-hero.is-art{background:radial-gradient(circle at 76% 40%,var(--red) 0 30px,transparent 31px),linear-gradient(165deg,#2a1f19,var(--sumi))}
 .scr-hero span{position:absolute;left:12px;bottom:10px;color:#fff;font-family:var(--serif);font-size:15px;line-height:1.4;text-shadow:0 2px 10px rgba(0,0,0,.5)}
 .scr-body{padding:12px 12px 14px}
 .scr-status{display:flex;align-items:center;gap:6px;font-weight:700;color:#2f6b3a;margin-bottom:8px}
@@ -164,6 +167,8 @@ h1,h2,h3{font-family:var(--serif);font-weight:600;letter-spacing:.06em;line-heig
 .bw-bar span{margin-left:10px;font-size:10px;color:var(--mute);background:#fff;border:1px solid #eee5d8;padding:1px 12px;flex:1;max-width:220px}
 .bw-hero{position:relative;height:210px;background:linear-gradient(135deg,#a2502c,#3a2014)}
 .bw-hero img{width:100%;height:100%;object-fit:cover}
+.bw-hero.is-art{background:radial-gradient(circle at 80% 46%,var(--red) 0 58px,transparent 59px),linear-gradient(165deg,#2a1f19,var(--sumi))}
+.bw-hero.is-art::after{background:linear-gradient(90deg,rgba(18,12,8,.55),transparent 60%)}
 .bw-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(18,12,8,.78),rgba(18,12,8,.1) 70%)}
 .bw-hero div{position:absolute;z-index:2;left:22px;top:50%;transform:translateY(-50%);color:#fff}
 .bw-hero small{font-family:var(--latin);font-style:italic;font-size:13px;opacity:.85}
@@ -204,8 +209,16 @@ h1,h2,h3{font-family:var(--serif);font-weight:600;letter-spacing:.06em;line-heig
 .g-yaki{background:linear-gradient(135deg,#a0392a,#3b130d)}
 .g-bakery{background:linear-gradient(135deg,#e9c88b,#a8742f)}
 .g-sweets{background:linear-gradient(135deg,#f0c4cb,#b0647b)}
-@media(min-width:640px){.cards{grid-template-columns:1fr 1fr}}
-@media(min-width:1000px){.cards{grid-template-columns:repeat(3,1fr);gap:64px 36px}.cards .card:nth-child(3n+2){margin-top:56px}}
+.card-wide{background:var(--paper);padding:18px}
+.card-wide .card-img{margin-bottom:18px}
+.bake{width:100%;margin-top:16px;border-collapse:collapse;font-size:13px;color:var(--ink2)}
+.bake caption{text-align:left;font-size:11px;letter-spacing:.18em;color:var(--mute);padding-bottom:6px}
+.bake th{width:64px;text-align:left;font-family:var(--latin);font-size:16px;font-weight:500;color:var(--ink);padding:6px 0;border-top:1px dashed var(--line)}
+.bake td{padding:6px 0;border-top:1px dashed var(--line)}
+.bake s{color:var(--mute)}
+.other{margin-top:56px;max-width:40em;font-size:14px;color:var(--ink2);border-top:1px solid var(--line);padding-top:20px}
+@media(min-width:640px){.cards{grid-template-columns:1fr 1fr}.card-wide{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}.card-wide .card-img{margin-bottom:0}}
+@media(min-width:1000px){.cards{grid-template-columns:repeat(3,1fr);gap:64px 36px}.cards .card:nth-child(2){margin-top:56px}.card-wide{grid-column:span 2;padding:24px}}
 
 /* skills */
 .skills{display:grid;gap:1px;background:var(--line);border:1px solid var(--line)}
@@ -213,8 +226,14 @@ h1,h2,h3{font-family:var(--serif);font-weight:600;letter-spacing:.06em;line-heig
 .skill svg{width:28px;height:28px;stroke:var(--red);fill:none;stroke-width:1.4;margin-bottom:18px}
 .skill h3{font-size:17px;margin-bottom:10px}
 .skill p{font-size:13.5px;color:var(--ink2);line-height:1.85}
-@media(min-width:640px){.skills{grid-template-columns:1fr 1fr}}
-@media(min-width:1000px){.skills{grid-template-columns:repeat(3,1fr)}.skill{padding:40px 34px}}
+.skill-main h3{font-size:19px;margin-bottom:12px}
+.skill-main p{font-size:14px}
+.skill-list li{font-size:13.5px;color:var(--ink2);line-height:1.8;padding:8px 0 8px 16px;position:relative;border-top:1px dashed var(--line)}
+.skill-list li:first-child{border-top:0;padding-top:0}
+.skill-list li::before{content:"";position:absolute;left:0;top:1.3em;width:7px;height:1px;background:var(--red)}
+.skill-list li:first-child::before{top:.9em}
+@media(min-width:760px){.skills{grid-template-columns:1fr 1fr}.skill-list{grid-column:1/-1}}
+@media(min-width:1000px){.skills{grid-template-columns:1.2fr 1.2fr .9fr}.skill-list{grid-column:auto}.skill{padding:40px 34px}}
 .proof{margin-top:28px;font-size:13px;color:var(--ink2);display:flex;gap:10px;align-items:flex-start}
 .proof::before{content:"";flex:none;width:6px;height:6px;margin-top:.75em;background:var(--gold);transform:rotate(45deg)}
 
@@ -232,12 +251,12 @@ h1,h2,h3{font-family:var(--serif);font-weight:600;letter-spacing:.06em;line-heig
 .plan li{font-size:13px;color:#DED4C7;padding:7px 0 7px 20px;border-top:1px solid rgba(255,255,255,.08);position:relative}
 .plan li::before{content:"";position:absolute;left:2px;top:1.2em;width:8px;height:1px;background:var(--gold)}
 @media(min-width:760px){.plans{grid-template-columns:1fr 1fr}}
-@media(min-width:1100px){.plans{grid-template-columns:repeat(4,1fr)}}
+@media(min-width:1100px){.plans{grid-template-columns:1.6fr 1fr 1fr 1.2fr;align-items:start}}
 .terms{margin-top:44px;display:grid;gap:12px}
 .terms li{display:flex;align-items:center;gap:14px;font-family:var(--serif);font-size:15px;color:#fff;letter-spacing:.1em}
 .terms li::before{content:"";width:18px;height:18px;flex:none;border:1px solid var(--gold);border-radius:50%;background:radial-gradient(circle,var(--gold) 3px,transparent 3.5px)}
 .terms small{font-family:var(--sans);font-size:12px;color:#B5A899;letter-spacing:.06em}
-@media(min-width:760px){.terms{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:760px){.terms{grid-template-columns:repeat(2,auto);justify-content:start;gap:12px 64px}}
 
 /* flow */
 .flow{display:grid;gap:0;counter-reset:s}
@@ -332,8 +351,8 @@ h1,h2,h3{font-family:var(--serif);font-weight:600;letter-spacing:.06em;line-heig
   <div class="w hero-grid">
     <div>
       <p class="hero-tag rv">飲食店専門 ホームページ・LP制作</p>
-      <h1 class="rv">一皿の魅力を、<br>スマホの<em>一画面</em>で<br>伝えきる。</h1>
-      <p class="lead rv">お客さんがお店を選ぶのは、検索してからの数秒間。<br>写真・営業時間・場所・予約の導線を、業態ごとに設計し直し、「行ってみたい」を「行こう」に変えるサイトをつくります。</p>
+      <h1 class="rv">「今日、やってる？」<br>に、<em>最初の画面</em>で<br>答えるページ。</h1>
+      <p class="lead rv">店名で検索した人が見るのは、だいたい写真と営業時間と場所。そこで分からないと、隣の店に行かれます。<br>飲食店のホームページとLPだけを作っています。</p>
       <div class="hero-cta rv">
         <a class="btn btn-fill" href="#works">サンプルを見る<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
         <a class="btn btn-line" href="#contact">メールで相談</a>
@@ -341,19 +360,19 @@ h1,h2,h3{font-family:var(--serif);font-weight:600;letter-spacing:.06em;line-heig
       <ul class="hero-facts rv">
         <li><strong>飲食店専門</strong>6業態のサンプル</li>
         <li><strong>買い切り制</strong>月額料金なし</li>
-        <li><strong>更新も代行</strong>お店は触らなくてOK</li>
+        <li><strong>更新も代行</strong>メールで送るだけ</li>
       </ul>
     </div>
     <div class="hero-vis rv" aria-hidden="true">
       <div class="hero-photo">
-        <img src="https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&w=900&q=70" alt="" width="900" height="1100" fetchpriority="high">
+        <div class="ph-art"><i></i><b>麺処&#x3000;灯</b></div>
         <span class="cap">SAMPLE</span>
       </div>
-      <p class="vtext">おいしいお店を、見つけてもらえる場所に。</p>
+      <p class="vtext">検索して、写真を見て、行くか決まる。</p>
       <div class="phone">
         <div class="scr">
           <div class="scr-top"><b>麺処 灯</b><span>MENU ≡</span></div>
-          <div class="scr-hero"><img src="https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&w=480&h=320&q=60" alt="" width="480" height="320"><span>澄んだ一杯を、<br>夜更けまで。</span></div>
+          <div class="scr-hero is-art"><span>醤油と塩。<br>夜十一時まで。</span></div>
           <div class="scr-body">
             <div class="scr-status">営業中 ・ 23:00まで</div>
             <div class="scr-row"><span>醤油らぁめん</span><b>看板</b></div>
@@ -379,12 +398,12 @@ h1,h2,h3{font-family:var(--serif);font-weight:600;letter-spacing:.06em;line-heig
     </div>
     <div class="concept-body">
       <p class="eyebrow rv">Concept <b>設計の考え方</b></p>
-      <h2 class="h2 rv">「きれい」より先に、<br>「迷わない」をつくる。</h2>
-      <p class="lead rv">飲食店のサイトに求められるのは、作品としての美しさだけではありません。いま開いているか、どこにあるか、何がおいしいか。お客さんが知りたい順番に情報を並べ、そのうえで、お店の空気が伝わるデザインに仕上げます。</p>
+      <h2 class="h2 rv">見た目の話は、<br>そのあとで。</h2>
+      <p class="lead rv">飲食店のページを開く人が知りたいのは、ほぼ三つです。今開いてるか。どこにあるか。何を食べればいいか。この三つをスクロールせずに見える位置に置いてから、色や書体を決めます。</p>
       <ul class="pillars">
-        <li class="rv"><span class="num">01</span><h3>3秒で伝わる、ファーストビュー</h3><p>看板メニューの写真と、営業状況・場所・予約導線を最初の一画面に。スクロールせずに判断できる構成です。</p></li>
-        <li class="rv"><span class="num">02</span><h3>業態ごとに変える、情報の優先順位</h3><p>ラーメンなら行列と営業時間、居酒屋ならコースと予約、ベーカリーなら焼き上がり時間。同じ型を使い回しません。</p></li>
-        <li class="rv"><span class="num">03</span><h3>写真が主役の、余白とタイポグラフィ</h3><p>料理写真を引き立てる配色・書体・余白を、お店の世界観から逆算して選びます。</p></li>
+        <li class="rv"><span class="num">01</span><h3>駅を出て、地図アプリで店名を探している人</h3><p>欲しいのは住所と「ここから何分か」。住所の横に地図ボタン、その下に入口の写真を一枚。ビルの2階なら「2階です」と書きます。初めての人がいちばん迷うのは、店の前に着いてからだったりするので。</p></li>
+        <li class="rv"><span class="num">02</span><h3>宴会の幹事で、電話する前に確認したい人</h3><p>コースの中身と人数、飲み放題の有無。電話ボタンは画面の下に出しっぱなしにします。</p></li>
+        <li class="rv"><span class="num">03</span><h3>メニューの写真を見て決める人</h3><p>写真は大きめに。</p></li>
       </ul>
     </div>
   </div>
@@ -396,10 +415,10 @@ h1,h2,h3{font-family:var(--serif);font-weight:600;letter-spacing:.06em;line-heig
     <div class="sec-head">
       <div>
         <p class="eyebrow rv">Works <b>制作サンプル</b></p>
-        <h2 class="h2 rv">6つの業態、<br>6つの設計。</h2>
+        <h2 class="h2 rv">架空のお店で、<br>作ってみました。</h2>
       </div>
       <div class="rv">
-        <p class="lead" style="margin-bottom:18px">業態ごとにコンセプト・配色・書体・導線を設計したサンプルです。実際の制作でも、この考え方を土台にお店に合わせて仕上げます。</p>
+        <p class="lead" style="margin-bottom:18px">ラーメン屋がいちばん作り込んであるので、まずはそれを。ほかの5つは、業態ごとに「最初に何を見せるか」だけ変えています。</p>
         <p class="notice"><b>SAMPLE</b><span>掲載している店舗名・内容はすべて架空のサンプルです。実在の店舗・制作実績ではありません。写真はUnsplashの素材を使用したイメージです。</span></p>
       </div>
     </div>
@@ -410,8 +429,7 @@ h1,h2,h3{font-family:var(--serif);font-weight:600;letter-spacing:.06em;line-heig
         <span class="cap">SAMPLE</span>
         <div class="browser">
           <div class="bw-bar"><i></i><i></i><i></i><span>menya-akari.example</span></div>
-          <div class="bw-hero">
-            <img src="https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&w=1000&h=440&q=65" alt="" width="1000" height="440" loading="lazy" decoding="async">
+          <div class="bw-hero is-art">
             <div><small>Ramen &amp; Noodles</small><strong>麺処 灯</strong><em>営業中 ・ 11:00–23:00</em></div>
           </div>
           <div class="bw-menu"><div><b>醤油らぁめん</b>看板の一杯</div><div><b>塩らぁめん</b>昆布と貝の出汁</div><div><b>味玉つけ麺</b>夏季限定</div></div>
@@ -419,7 +437,7 @@ h1,h2,h3{font-family:var(--serif);font-weight:600;letter-spacing:.06em;line-heig
         <div class="phone">
           <div class="scr">
             <div class="scr-top"><b>麺処 灯</b><span>≡</span></div>
-            <div class="scr-hero" style="height:120px"><img src="https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&w=400&h=240&q=60" alt="" width="400" height="240" loading="lazy" decoding="async"></div>
+            <div class="scr-hero is-art" style="height:120px"></div>
             <div class="scr-body">
               <div class="scr-status">営業中</div>
               <div class="scr-row"><span>待ち時間の目安</span><b>表示</b></div>
@@ -432,12 +450,14 @@ h1,h2,h3{font-family:var(--serif);font-weight:600;letter-spacing:.06em;line-heig
         <p class="tag rv">SAMPLE 01 ／ ラーメン店</p>
         <h3 class="rv">麺処 灯（あかり）</h3>
         <p class="genre rv">Ramen — Brand site</p>
-        <p class="rv" style="color:var(--ink2)">夜遅くまで灯りをともす一軒、という架空のコンセプト。湯気の立つ一杯を全幅で見せ、黒と朱で引き締めました。行列店を想定し、営業状況と待ち時間の案内を最上部に置いています。</p>
+        <p class="rv" style="color:var(--ink2)">駅から3分、夜11時まで開いている醤油ラーメンの店、という設定です。昼は行列、夜は仕事帰りの一人客が多い想定で作りました。</p>
+        <p class="rv" style="color:var(--ink2);margin-top:1em">行列店のページでいちばん見られるのは「今行って、どれくらい待つか」です。なので一番上は営業中かどうかと、待ち時間の目安。ラーメンの写真はその下です。</p>
         <dl class="spec rv">
-          <div><dt>課題設定</dt><dd>初めての人が「今行けるか」を一瞬で判断できること</dd></div>
-          <div><dt>設計</dt><dd>営業中表示／看板メニュー3品／電話・地図ボタンを固定配置</dd></div>
-          <div><dt>書体</dt><dd>見出しは明朝で職人感、本文はゴシックで可読性を確保</dd></div>
-          <div><dt>配色</dt><dd><span class="sw"><i style="background:#1A120D"></i><i style="background:#C2412A"></i><i style="background:#FBF6EE"></i></span></dd></div>
+          <div><dt>一番上</dt><dd>営業中／準備中の表示と、閉店時間</dd></div>
+          <div><dt>メニュー</dt><dd>3品だけ。全メニューは別ページに回しました。券売機の前で迷う人向けに「初めてなら醤油」と一行添えています</dd></div>
+          <div><dt>ボタン</dt><dd>電話と地図。スクロールしても画面の下に残ります</dd></div>
+          <div><dt>載せないもの</dt><dd>店主のあいさつ文と、長いこだわり紹介。読まれないので、メニュー写真のキャプションに一行ずつ分けました</dd></div>
+          <div><dt>書体・色</dt><dd style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">見出しは明朝、本文はゴシック。<span class="sw"><i style="background:#1A120D"></i><i style="background:#C2412A"></i><i style="background:#FBF6EE"></i></span></dd></div>
         </dl>
       </div>
     </article>
@@ -447,45 +467,44 @@ h1,h2,h3{font-family:var(--serif);font-weight:600;letter-spacing:.06em;line-heig
         <div class="card-img g-cafe"><img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=800&h=600&q=65" alt="木の温もりのあるカフェ店内（イメージ）" width="800" height="600" loading="lazy" decoding="async"><span class="cap">SAMPLE</span></div>
         <div class="card-meta"><span>02 — Café</span><span class="sw"><i style="background:#EFE6D8"></i><i style="background:#8A6A4F"></i><i style="background:#5E7A62"></i></span></div>
         <h3>喫茶 こもれび</h3>
-        <p>やわらかな生成りとくすみグリーン。季節のメニューとInstagramの発信をつなぎ、「今週のおすすめ」が自然に目に入る構成。</p>
-        <ul><li>季節メニュー</li><li>SNS導線</li><li>店内の雰囲気</li></ul>
+        <p>Instagramは更新しているけど、ホームページは開店時のまま、という店を想定。トップに「今週のケーキ」の欄をつくり、そこだけ毎週差し替える形にしました。</p>
       </article>
       <article class="card rv">
         <div class="card-img g-izakaya"><img src="https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=800&h=600&q=65" alt="あたたかい照明のカウンター席（イメージ）" width="800" height="600" loading="lazy" decoding="async"><span class="cap">SAMPLE</span></div>
         <div class="card-meta"><span>03 — Izakaya</span><span class="sw"><i style="background:#1F1512"></i><i style="background:#B5832F"></i><i style="background:#E9DCC6"></i></span></div>
         <h3>炉端 まる八</h3>
-        <p>コースと飲み放題を比較しやすい表組みに整理。宴会の人数・予算から選べ、電話予約ボタンを常に画面下へ固定する実用重視の設計。</p>
-        <ul><li>コース比較</li><li>宴会予約</li><li>固定電話ボタン</li></ul>
+        <p>幹事さん向け。コース3つを横に並べて、人数・品数・飲み放題の有無を一目で比べられるようにしました。電話ボタンは常に画面の下。</p>
       </article>
       <article class="card rv">
         <div class="card-img g-yaki"><img src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=800&h=600&q=65" alt="焼き上がった肉料理（イメージ）" width="800" height="600" loading="lazy" decoding="async"><span class="cap">SAMPLE</span></div>
         <div class="card-meta"><span>04 — Yakiniku</span><span class="sw"><i style="background:#2A0F0B"></i><i style="background:#A0392A"></i><i style="background:#D9B26F"></i></span></div>
         <h3>焼肉 炭や</h3>
-        <p>深い赤と金で、記念日にも選ばれる上質さを演出。部位ごとの特徴を写真つきで紹介し、駐車場・個室の有無も迷わず分かる導線に。</p>
-        <ul><li>部位紹介</li><li>個室・駐車場</li><li>記念日需要</li></ul>
-      </article>
-      <article class="card rv">
-        <div class="card-img g-bakery"><img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=800&h=600&q=65" alt="焼きたてのパン（イメージ）" width="800" height="600" loading="lazy" decoding="async"><span class="cap">SAMPLE</span></div>
-        <div class="card-meta"><span>05 — Bakery</span><span class="sw"><i style="background:#F4E9D4"></i><i style="background:#C08A3E"></i><i style="background:#4A3424"></i></span></div>
-        <h3>パン工房 こむぎの朝</h3>
-        <p>「何時に何が焼き上がるか」を時間割で見せるのが主役。定番パンの紹介と取り置きの案内で、常連さんにも初めての方にも役立つ構成。</p>
-        <ul><li>焼き上がり時間</li><li>定番パン</li><li>取り置き案内</li></ul>
+        <p>郊外の車で来る店。駐車場の台数と個室の有無を、メニューより上に置いています。</p>
       </article>
       <article class="card rv">
         <div class="card-img g-sweets"><img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=800&h=600&q=65" alt="チョコレートケーキ（イメージ）" width="800" height="600" loading="lazy" decoding="async"><span class="cap">SAMPLE</span></div>
-        <div class="card-meta"><span>06 — Pâtisserie</span><span class="sw"><i style="background:#FBF1F0"></i><i style="background:#C77B8B"></i><i style="background:#3B2A2A"></i></span></div>
+        <div class="card-meta"><span>05 — Pâtisserie</span><span class="sw"><i style="background:#FBF1F0"></i><i style="background:#C77B8B"></i><i style="background:#3B2A2A"></i></span></div>
         <h3>パティスリー ミエル</h3>
-        <p>季節限定のケーキを、写真映えする余白でギャラリーのように。ホールケーキの予約や贈り物需要に応える案内をまとめた構成。</p>
-        <ul><li>季節限定</li><li>ケーキ予約</li><li>ギフト</li></ul>
+        <p>誕生日ケーキの予約が中心。「何日前までに」を目立たせました。</p>
       </article>
-      <article class="card rv">
-        <div class="card-img" style="background:linear-gradient(135deg,#c79a72,#4a2c1c)"><img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=800&h=600&q=65" alt="盛り付けられた料理（イメージ）" width="800" height="600" loading="lazy" decoding="async"><span class="cap">YOUR SHOP</span></div>
-        <div class="card-meta"><span>07 — Your shop</span></div>
-        <h3>次は、あなたのお店を。</h3>
-        <p>和食・中華・洋食・バー・テイクアウト専門店なども、同じ考え方で設計できます。業態とお店の雰囲気をお聞かせください。</p>
-        <ul><li>上記以外の業態も対応</li><li>LP単体も可</li></ul>
+      <article class="card card-wide rv">
+        <div class="card-img g-bakery"><img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=800&h=600&q=65" alt="焼きたてのパン（イメージ）" width="800" height="600" loading="lazy" decoding="async"><span class="cap">SAMPLE</span></div>
+        <div>
+          <div class="card-meta"><span>06 — Bakery</span><span class="sw"><i style="background:#F4E9D4"></i><i style="background:#C08A3E"></i><i style="background:#4A3424"></i></span></div>
+          <h3>パン工房 こむぎの朝</h3>
+          <p>「食パンは何時に出ますか」と電話しなくて済むように、トップに焼き上がりの時間割を置きました。売り切れたら、その行に線を引くだけで済む作りです。</p>
+          <table class="bake">
+            <caption>焼き上がり（サンプル）</caption>
+            <tr><th>7:30</th><td>角食パン・塩パン</td></tr>
+            <tr><th>10:00</th><td>カレーパン・あんバター</td></tr>
+            <tr><th>13:00</th><td><s>角食パン（2回目）</s> 本日分終了</td></tr>
+            <tr><th>15:00</th><td>バゲット</td></tr>
+          </table>
+          <p style="margin-top:12px">取り置きは電話のみ、という店が多いので、ボタンも電話を先にしています。</p>
+        </div>
       </article>
     </div>
+    <p class="other rv">和食、中華、バー、テイクアウト専門店などのサンプルはまだありませんが、作れます。「うちの業態だと、最初に何を見せる？」というところから一緒に考えます。</p>
   </div>
 </section>
 
@@ -495,19 +514,21 @@ h1,h2,h3{font-family:var(--serif);font-weight:600;letter-spacing:.06em;line-heig
     <div class="sec-head">
       <div>
         <p class="eyebrow rv">Skills <b>制作品質</b></p>
-        <h2 class="h2 rv">見えないところまで、<br>きちんとつくる。</h2>
+        <h2 class="h2 rv">地味だけど、<br>やっておくこと。</h2>
       </div>
-      <p class="lead rv">デザインだけでなく、表示速度・検索・使いやすさといった土台まで整えて納品します。公開後に「遅い」「崩れる」で困らないための基本を、標準で押さえています。</p>
+      <p class="lead rv">見た目には出ませんが、ここを外すと「重くて開かない」「Googleマップから飛べない」が起きます。</p>
     </div>
     <div class="skills">
-      <div class="skill rv"><svg viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg><h3>モバイルファースト設計</h3><p>スマホでの表示を起点に設計し、タブレット・PCへ広げます。指で押しやすいボタンの大きさや、片手で操作できる配置まで考えます。</p></div>
-      <div class="skill rv"><svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg><h3>軽さと表示速度</h3><p>画像は表示サイズに合わせて最適化し、画面外は遅延読み込み。不要なライブラリに頼らない、軽量なコードで組み上げます。</p></div>
-      <div class="skill rv"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg><h3>検索・地図への配慮</h3><p>タイトル・説明文の設計、見出し構造、店舗情報の構造化データなど、検索結果やGoogleマップから見つけてもらうための基本を整えます。</p></div>
-      <div class="skill rv"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h10M4 17h7"/></svg><h3>伝わるコピーライティング</h3><p>メニュー名やこだわりを、お客さん目線の言葉に整えます。文章が苦手なお店でも、ヒアリングから原稿づくりまでお任せいただけます。</p></div>
-      <div class="skill rv"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v4M12 16h.01"/></svg><h3>読みやすさ・アクセシビリティ</h3><p>文字の大きさ、色のコントラスト、画像の代替テキストなど、年配のお客さんにも読みやすいサイトを目指します。</p></div>
-      <div class="skill rv"><svg viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg><h3>SNS・予約との連携</h3><p>Instagram、Googleマップ、予約サービスなど、すでに使っている仕組みとつなぎ、SNSでシェアされた時の見え方（OGP）も整えます。</p></div>
+      <div class="skill skill-main rv"><h3>電波の悪い地下でも、すぐ開く</h3><p>地下の駅や、混んでいる繁華街だと、重いページは真っ白のまま待たされます。写真は画面の大きさに合わせて縮め、見えていない部分の写真は後から読み込むようにしています。ボタンは親指で押せる大きさ（だいたい高さ1cm以上）にしています。</p></div>
+      <div class="skill skill-main rv"><h3>Googleマップと検索から、ちゃんと飛んでくる</h3><p>店名で検索したときに出る説明文、Googleマップの「ウェブサイト」から開いたときの見え方を、公開前に確認します。営業時間や住所は、検索エンジンが読み取れる形でも書き込んでおきます。</p></div>
+      <ul class="skill skill-list rv">
+        <li>文章が苦手でも大丈夫です。メールで聞いた内容から、こちらで原稿を書きます</li>
+        <li>文字は小さくしすぎない</li>
+        <li>Instagramや予約サービスへのリンク</li>
+        <li>LINEなどで共有されたときの、写真と店名の出方</li>
+      </ul>
     </div>
-    <p class="proof rv">このページ自体も制作物のひとつです。外部ライブラリを使わず1ファイルで構築し、スマホでの見やすさと表示の軽さを優先して設計しています。</p>
+    <p class="proof rv">このページも同じやり方で作っています。外部のライブラリは使わず、ファイルは1つだけです。</p>
   </div>
 </section>
 
@@ -517,20 +538,19 @@ h1,h2,h3{font-family:var(--serif);font-weight:600;letter-spacing:.06em;line-heig
     <div class="sec-head">
       <div>
         <p class="eyebrow rv">Service <b>対応範囲</b></p>
-        <h2 class="h2 rv">LP1枚から、<br>公式サイトまるごとまで。</h2>
+        <h2 class="h2 rv">頼めること。</h2>
       </div>
-      <p class="lead rv">新規オープンの告知LP、はじめての公式サイト、古くなったサイトの作り直し、公開後の更新。必要な範囲だけをご依頼いただけます。お見積もりは内容をうかがってから、事前にご提示します。</p>
+      <p class="lead rv">全部まとめてでも、どれか一つだけでも。金額は、何ページ作るか・原稿をどちらが用意するかで変わるので、内容を聞いてから先にお出しします。</p>
     </div>
     <div class="plans">
-      <div class="plan rv"><span class="num">01</span><p class="kind">LANDING PAGE</p><h3>LP制作</h3><p>新規オープン、季節メニュー、宴会・予約受付など、目的を1つに絞った縦長1ページ。</p><ul><li>オープン告知・キャンペーン</li><li>予約・問い合わせへの導線設計</li><li>原稿・構成の提案込み</li></ul></div>
-      <div class="plan rv"><span class="num">02</span><p class="kind">WEBSITE</p><h3>ホームページ制作</h3><p>メニュー・こだわり・店内・アクセスまで、お店の公式サイトをひと通り。</p><ul><li>メニュー・価格の掲載</li><li>営業時間・定休日・アクセス</li><li>電話・地図・SNSへの導線</li></ul></div>
-      <div class="plan rv"><span class="num">03</span><p class="kind">RENEWAL</p><h3>リニューアル</h3><p>スマホで見づらい、情報が古い。今あるサイトの課題を整理して作り直します。</p><ul><li>現状サイトの課題整理</li><li>スマホ最適化・高速化</li><li>掲載情報の棚卸し</li></ul></div>
-      <div class="plan rv"><span class="num">04</span><p class="kind">SUPPORT</p><h3>公開後の更新代行</h3><p>メニューや営業時間が変わったら、メールで送るだけ。お店側で触る必要はありません。</p><ul><li>メニュー・価格の差し替え</li><li>営業時間・休業のお知らせ</li><li>写真の入れ替え</li></ul></div>
+      <div class="plan rv"><span class="num">01</span><p class="kind">WEBSITE</p><h3>ホームページを作る</h3><p>メニュー、営業時間と定休日、地図、店内の写真。お店のページをひと通り作ります。何を頼めばいいか迷ったら、まずはこれです。</p><ul><li>メニューと価格</li><li>営業時間・定休日・臨時休業の欄</li><li>電話・地図・Instagramへのボタン</li></ul></div>
+      <div class="plan rv"><span class="num">02</span><p class="kind">LANDING PAGE</p><h3>LPを1枚</h3><p>オープン告知や、忘年会コースの受付など、用件が一つだけのとき。</p></div>
+      <div class="plan rv"><span class="num">03</span><p class="kind">RENEWAL</p><h3>今のサイトを作り直す</h3><p>スマホだと文字が小さい、営業時間が去年のまま、など。</p></div>
+      <div class="plan rv"><span class="num">04</span><p class="kind">SUPPORT</p><h3>公開後の書き換え</h3><p>値上げした、定休日が変わった、写真を替えたい。メールで送ってもらえればこちらで直します。管理画面のログインは要りません。</p></div>
     </div>
     <ul class="terms">
-      <li class="rv"><span>買い切り制<br><small>制作費のみ。毎月の支払いはありません</small></span></li>
-      <li class="rv"><span>月額料金なし<br><small>サイトを持ち続けるための月額はかかりません</small></span></li>
-      <li class="rv"><span>事前お見積もり<br><small>更新対応も、作業前に内容と費用をご案内</small></span></li>
+      <li class="rv"><span>買い切り制・月額料金なし<br><small>払うのは制作費だけです</small></span></li>
+      <li class="rv"><span>見積もりが先<br><small>書き換えも、作業前に費用をお伝えします</small></span></li>
     </ul>
   </div>
 </section>
@@ -541,16 +561,16 @@ h1,h2,h3{font-family:var(--serif);font-weight:600;letter-spacing:.06em;line-heig
     <div class="sec-head">
       <div>
         <p class="eyebrow rv">Flow <b>制作の流れ</b></p>
-        <h2 class="h2 rv">お店の手間は、<br>できるだけ少なく。</h2>
+        <h2 class="h2 rv">打ち合わせのために、<br>店を抜けなくていい。</h2>
       </div>
-      <p class="lead rv">やりとりはすべてメールで完結します。営業中に打ち合わせの時間を取っていただく必要はありません。</p>
+      <p class="lead rv">やりとりはメールだけです。仕込みの合間や閉店後に、読める時に読んでもらえれば大丈夫です。</p>
     </div>
     <ol class="flow">
-      <li class="step rv"><span class="num">01</span><h3>ご相談</h3><p>お店のこと、困っていること、載せたい内容をメールでお聞かせください。まとまっていなくて大丈夫です。</p></li>
-      <li class="step rv"><span class="num">02</span><h3>ご提案・お見積もり</h3><p>構成案と制作範囲、スケジュール、費用をご提示。納得いただいてから着手します。</p></li>
-      <li class="step rv"><span class="num">03</span><h3>素材のお預かり</h3><p>メニュー表と写真をお送りください。スマホで撮った写真でも、見せ方を工夫して使います。</p></li>
-      <li class="step rv"><span class="num">04</span><h3>デザイン・制作</h3><p>実際に動く画面で確認いただきながら、文言や写真を調整して仕上げます。</p></li>
-      <li class="step rv"><span class="num">05</span><h3>公開・その後</h3><p>公開後の表示確認まで対応。変更があれば、いつでもメールでご連絡ください。</p></li>
+      <li class="step rv"><span class="num">01</span><h3>メールをもらう</h3><p>店名と、何に困っているか。箇条書きでも、一行でも。</p></li>
+      <li class="step rv"><span class="num">02</span><h3>見積もりを返す</h3><p>何ページ作るか、いつ頃できるか、いくらか。OKが出るまでは作り始めません。</p></li>
+      <li class="step rv"><span class="num">03</span><h3>写真とメニューを送ってもらう</h3><p>メニュー表は、紙をスマホで撮った写真で十分です。料理の写真もスマホで撮ったもので構いません。暗い・斜めといったものは、こちらで明るさと角度を直します。</p></li>
+      <li class="step rv"><span class="num">04</span><h3>スマホで見てもらう</h3><p>途中の段階でURLを送ります。お手元のスマホで開いて、気になるところを返信してください。</p></li>
+      <li class="step rv"><span class="num">05</span><h3>公開</h3><p>そのあとの書き換えも、メールで。</p></li>
     </ol>
   </div>
 </section>
@@ -560,15 +580,14 @@ h1,h2,h3{font-family:var(--serif);font-weight:600;letter-spacing:.06em;line-heig
   <div class="w faq-wrap">
     <div>
       <p class="eyebrow rv">FAQ <b>よくある質問</b></p>
-      <h2 class="h2 rv">ご依頼の前に。</h2>
+      <h2 class="h2 rv">よく聞かれそうなこと。</h2>
     </div>
     <div class="faq">
-      <details><summary><span class="num">01</span>料金の仕組みを教えてください。</summary><p>制作費は買い切り制で、月額料金はかかりません。制作範囲（LP1枚か、複数ページの公式サイトか など）をうかがったうえで、着手前にお見積もりをご提示します。</p></details>
-      <details><summary><span class="num">02</span>LPだけ、デザインだけの依頼もできますか？</summary><p>はい。LP1枚のみ、既存サイトの一部リニューアルなど、必要な範囲だけのご依頼も承ります。まずは目的をお聞かせください。</p></details>
-      <details><summary><span class="num">03</span>写真や文章が用意できていません。</summary><p>大丈夫です。スマホで撮影した写真でも、トリミングや配置で見せ方を工夫します。文章はヒアリングをもとにこちらで原稿を作成し、確認いただく形で進められます。</p></details>
-      <details><summary><span class="num">04</span>公開後にメニューが変わったら？</summary><p>変更内容をメールで送っていただければ、こちらで更新します。お店側でサイトを操作していただく必要はありません。更新の費用は、作業前に事前にお見積もりします。</p></details>
-      <details><summary><span class="num">05</span>スマホでの見え方は確認できますか？</summary><p>はい。制作途中から実際に動く画面のURLをお送りしますので、お手元のスマホでそのまま確認いただけます。</p></details>
-      <details><summary><span class="num">06</span>サンプル以外の業態でも依頼できますか？</summary><p>はい。和食・中華・洋食・バー・テイクアウト専門店など、飲食店であれば業態を問わずご相談ください。</p></details>
+      <details><summary><span class="num">01</span>毎月お金がかかりますか？</summary><p>かかりません。払うのは最初の制作費だけです。金額は、LP1枚なのか、メニューや店内紹介まで何ページか作るのかで変わるので、内容を聞いてから作業前にお伝えします。公開後の書き換えも、その都度、先に費用を言ってから作業します。</p></details>
+      <details><summary><span class="num">02</span>写真もメニューの文章も、何もありません。</summary><p>写真はスマホで撮ったもので大丈夫です。文章は、メールでいくつか質問をして、その答えからこちらで書きます。「うちの売りってなんだろう」くらいの状態からで構いません。</p></details>
+      <details><summary><span class="num">03</span>LPだけ頼めますか？</summary><p>頼めます。</p></details>
+      <details><summary><span class="num">04</span>値段が変わったら、自分で直すんですか？</summary><p>いいえ。メールで「〇〇を何円に」と送ってもらえれば、こちらで直します。</p></details>
+      <details><summary><span class="num">05</span>うどん屋なんですが。</summary><p>大丈夫です。サンプルにない業態でも、飲食店なら作ります。</p></details>
     </div>
   </div>
 </section>
@@ -580,9 +599,9 @@ h1,h2,h3{font-family:var(--serif);font-weight:600;letter-spacing:.06em;line-heig
       <div class="about-mark" aria-hidden="true">食</div>
       <div>
         <p class="eyebrow">About <b>食べちゃんについて</b></p>
-        <h2>おいしいお店を、見つけてもらえる場所に。</h2>
-        <p>食べちゃんは、飲食店専門のホームページ・LP制作サービスです。食べることが大好きで、全国のおいしいお店を応援しています。</p>
-        <p>口コミでは愛されているのに、公式サイトがない。あっても、スマホでは見づらい。そんなお店の魅力が、検索の数秒間でまっすぐ伝わるように。デザインと設計の両面からお手伝いします。</p>
+        <h2>飲食店のページだけ、作っています。</h2>
+        <p>食べちゃんは、飲食店のホームページとLPを作っている小さな制作屋です。業種を絞っているのは、飲食店のページで見られるところがだいたい決まっているからです。営業時間、場所、メニュー、電話。そこを外さないことを一番にしています。</p>
+        <p>Googleマップの口コミは多いのに、公式サイトがない。あっても、スマホで開くと文字が小さい。そういうお店に向けてやっています。</p>
       </div>
     </div>
   </div>
@@ -593,16 +612,16 @@ h1,h2,h3{font-family:var(--serif);font-weight:600;letter-spacing:.06em;line-heig
   <div class="contact-bg" aria-hidden="true"><img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=1400&q=55" alt="" width="1400" height="930" loading="lazy" decoding="async"></div>
   <div class="w">
     <p class="eyebrow rv">Contact</p>
-    <h2 class="h2 rv">まずは、お店のことを<br>聞かせてください。</h2>
-    <p class="lead rv">「うちにもサイトが必要かな？」という段階でも歓迎です。<br>内容を拝見し、必要な形と進め方をご提案します。</p>
+    <h2 class="h2 rv">メール一通で、<br>大丈夫です。</h2>
+    <p class="lead rv">「うちにホームページって要る？」くらいの段階でも構いません。<br>読んだうえで、作るならどの形か、大まかな金額と期間を返信します。</p>
     <a class="btn rv" href="mailto:ia9241103@gmail.com?subject=%E3%83%9B%E3%83%BC%E3%83%A0%E3%83%9A%E3%83%BC%E3%82%B8%E3%83%BBLP%E5%88%B6%E4%BD%9C%E3%81%AE%E3%81%94%E7%9B%B8%E8%AB%87%EF%BD%9C%E9%A3%9F%E3%81%B9%E3%81%A1%E3%82%83%E3%82%93&body=%E3%83%BB%E5%BA%97%E5%90%8D%EF%BC%8F%E6%A5%AD%E6%85%8B%EF%BC%9A%0A%E3%83%BB%E3%81%94%E4%BE%9D%E9%A0%BC%E5%86%85%E5%AE%B9%EF%BC%88LP%EF%BC%8F%E3%83%9B%E3%83%BC%E3%83%A0%E3%83%9A%E3%83%BC%E3%82%B8%EF%BC%8F%E3%83%AA%E3%83%8B%E3%83%A5%E3%83%BC%E3%82%A2%E3%83%AB%E3%81%AA%E3%81%A9%EF%BC%89%EF%BC%9A%0A%E3%83%BB%E5%B8%8C%E6%9C%9B%E5%85%AC%E9%96%8B%E6%99%82%E6%9C%9F%EF%BC%9A%0A%E3%83%BB%E5%8F%82%E8%80%83%E3%82%B5%E3%82%A4%E3%83%88%EF%BC%88%E3%81%82%E3%82%8C%E3%81%B0%EF%BC%89%EF%BC%9A%0A">メールで相談する<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
     <p class="mail rv"><a href="mailto:ia9241103@gmail.com">ia9241103@gmail.com</a></p>
     <div class="checklist rv">
-      <p>ご相談時にあると、話が早い項目</p>
+      <p>書いてあると話が早いもの（なくても大丈夫です）</p>
       <ul>
-        <li>店名と業態、お店の場所（エリア）</li>
-        <li>LP・ホームページ・リニューアルなど、ご依頼の種類</li>
-        <li>公開したい時期と、参考にしたいサイト（あれば）</li>
+        <li>店名と、だいたいの場所</li>
+        <li>新しく作りたいのか、今のサイトを直したいのか</li>
+        <li>いつまでに欲しいか（オープン日など）</li>
       </ul>
     </div>
   </div>
