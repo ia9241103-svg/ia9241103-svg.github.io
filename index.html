@@ -168,6 +168,9 @@ h1,h2,h3{font-family:var(--serif);font-weight:600;letter-spacing:.06em;line-heig
 .bw-hero{position:relative;height:210px;background:linear-gradient(135deg,#a2502c,#3a2014)}
 .bw-hero img{width:100%;height:100%;object-fit:cover}
 .bw-hero.is-art{background:radial-gradient(circle at 80% 46%,var(--red) 0 58px,transparent 59px),linear-gradient(165deg,#2a1f19,var(--sumi))}
+.art-yo .ph-art i{background:#E3B04B;box-shadow:0 0 90px 14px rgba(227,176,75,.22)}
+.scr-hero.is-art.art-yo{background:radial-gradient(circle at 76% 40%,#E3B04B 0 30px,transparent 31px),linear-gradient(165deg,#2a1f19,var(--sumi))}
+.bw-hero.is-art.art-yo{background:radial-gradient(circle at 80% 46%,#E3B04B 0 58px,transparent 59px),linear-gradient(165deg,#2a1f19,var(--sumi))}
 .bw-hero.is-art::after{background:linear-gradient(90deg,rgba(18,12,8,.55),transparent 60%)}
 .bw-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(18,12,8,.78),rgba(18,12,8,.1) 70%)}
 .bw-hero div{position:absolute;z-index:2;left:22px;top:50%;transform:translateY(-50%);color:#fff}
@@ -364,19 +367,19 @@ h1,h2,h3{font-family:var(--serif);font-weight:600;letter-spacing:.06em;line-heig
       </ul>
     </div>
     <div class="hero-vis rv" aria-hidden="true">
-      <div class="hero-photo">
-        <div class="ph-art"><i></i><b>麺処&#x3000;灯</b></div>
+      <div class="hero-photo art-yo">
+        <div class="ph-art"><i></i><b>ことり軒</b></div>
         <span class="cap">SAMPLE</span>
       </div>
       <p class="vtext">検索して、写真を見て、行くか決まる。</p>
       <div class="phone">
         <div class="scr">
-          <div class="scr-top"><b>麺処 灯</b><span>MENU ≡</span></div>
-          <div class="scr-hero is-art"><span>醤油と塩。<br>夜十一時まで。</span></div>
+          <div class="scr-top"><b>洋食 ことり軒</b><span>MENU ≡</span></div>
+          <div class="scr-hero is-art art-yo"><span>オムライスと、<br>ハンバーグ。</span></div>
           <div class="scr-body">
-            <div class="scr-status">営業中 ・ 23:00まで</div>
-            <div class="scr-row"><span>醤油らぁめん</span><b>看板</b></div>
-            <div class="scr-row"><span>最寄り駅から</span><b>徒歩3分</b></div>
+            <div class="scr-status">営業中 ・ 昼の部 15:00まで</div>
+            <div class="scr-row"><span>オムライス</span><b>看板</b></div>
+            <div class="scr-row"><span>最寄り駅から</span><b>徒歩5分</b></div>
             <div class="scr-btns"><i>電話する</i><i>地図を開く</i></div>
           </div>
         </div>
@@ -386,7 +389,7 @@ h1,h2,h3{font-family:var(--serif);font-weight:600;letter-spacing:.06em;line-heig
 </section>
 
 <div class="strip" aria-label="対応業態">
-  <ul><li>ラーメン</li><li>カフェ</li><li>居酒屋</li><li>焼肉</li><li>ベーカリー</li><li>スイーツ</li></ul>
+  <ul><li>洋食</li><li>カフェ</li><li>居酒屋</li><li>焼肉</li><li>ベーカリー</li><li>スイーツ</li></ul>
 </div>
 
 <!-- CONCEPT -->
@@ -418,46 +421,47 @@ h1,h2,h3{font-family:var(--serif);font-weight:600;letter-spacing:.06em;line-heig
         <h2 class="h2 rv">架空のお店で、<br>作ってみました。</h2>
       </div>
       <div class="rv">
-        <p class="lead" style="margin-bottom:18px">ラーメン屋がいちばん作り込んであるので、まずはそれを。ほかの5つは、業態ごとに「最初に何を見せるか」だけ変えています。</p>
+        <p class="lead" style="margin-bottom:18px">洋食屋がいちばん作り込んであるので、まずはそれを。ほかの5つは、業態ごとに「最初に何を見せるか」だけ変えています。</p>
         <p class="notice"><b>SAMPLE</b><span>掲載している店舗名・内容はすべて架空のサンプルです。実在の店舗・制作実績ではありません。写真はUnsplashの素材を使用したイメージです。</span></p>
       </div>
     </div>
 
-    <!-- featured: ramen -->
+    <!-- featured: yoshoku -->
     <article class="feature">
       <div class="feature-vis rv" aria-hidden="true">
         <span class="cap">SAMPLE</span>
         <div class="browser">
-          <div class="bw-bar"><i></i><i></i><i></i><span>menya-akari.example</span></div>
-          <div class="bw-hero is-art">
-            <div><small>Ramen &amp; Noodles</small><strong>麺処 灯</strong><em>営業中 ・ 11:00–23:00</em></div>
+          <div class="bw-bar"><i></i><i></i><i></i><span>kotoriken.example</span></div>
+          <div class="bw-hero is-art art-yo">
+            <div><small>Western-style Kitchen</small><strong>洋食 ことり軒</strong><em>営業中 ・ 昼の部 15:00まで</em></div>
           </div>
-          <div class="bw-menu"><div><b>醤油らぁめん</b>看板の一杯</div><div><b>塩らぁめん</b>昆布と貝の出汁</div><div><b>味玉つけ麺</b>夏季限定</div></div>
+          <div class="bw-menu"><div><b>オムライス</b>デミグラスがけ</div><div><b>ハンバーグ</b>鉄板で</div><div><b>エビフライ</b>タルタル添え</div></div>
         </div>
         <div class="phone">
           <div class="scr">
-            <div class="scr-top"><b>麺処 灯</b><span>≡</span></div>
-            <div class="scr-hero is-art" style="height:120px"></div>
+            <div class="scr-top"><b>ことり軒</b><span>≡</span></div>
+            <div class="scr-hero is-art art-yo" style="height:120px"></div>
             <div class="scr-body">
-              <div class="scr-status">営業中</div>
-              <div class="scr-row"><span>待ち時間の目安</span><b>表示</b></div>
+              <div class="scr-status">営業中 ・ 昼の部</div>
+              <div class="scr-row"><span>夜の部</span><b>17:00〜</b></div>
               <div class="scr-btns"><i>電話</i><i>地図</i></div>
             </div>
           </div>
         </div>
       </div>
       <div class="feature-body">
-        <p class="tag rv">SAMPLE 01 ／ ラーメン店</p>
-        <h3 class="rv">麺処 灯（あかり）</h3>
-        <p class="genre rv">Ramen — Brand site</p>
-        <p class="rv" style="color:var(--ink2)">駅から3分、夜11時まで開いている醤油ラーメンの店、という設定です。昼は行列、夜は仕事帰りの一人客が多い想定で作りました。</p>
-        <p class="rv" style="color:var(--ink2);margin-top:1em">行列店のページでいちばん見られるのは「今行って、どれくらい待つか」です。なので一番上は営業中かどうかと、待ち時間の目安。ラーメンの写真はその下です。</p>
+        <p class="tag rv">SAMPLE 01 ／ 洋食屋</p>
+        <h3 class="rv">洋食 ことり軒（ことりけん）</h3>
+        <p class="genre rv">Yoshoku — Brand site</p>
+        <p class="rv" style="color:var(--ink2)">商店街の一本裏にある、オムライスとハンバーグの店、という設定です。平日の昼は近くで働く人、夜と週末は家族連れが多い想定で作りました。</p>
+        <p class="rv" style="color:var(--ink2);margin-top:1em">昼と夜の間に休憩がある店は、「着いたら準備中だった」がいちばんもったいない。なので一番上は、いま昼の部か夜の部か、次は何時に開くか。オムライスの写真はその下です。</p>
         <dl class="spec rv">
-          <div><dt>一番上</dt><dd>営業中／準備中の表示と、閉店時間</dd></div>
-          <div><dt>メニュー</dt><dd>3品だけ。全メニューは別ページに回しました。券売機の前で迷う人向けに「初めてなら醤油」と一行添えています</dd></div>
+          <div><dt>一番上</dt><dd>営業中／準備中の表示と、昼の部・夜の部それぞれの時間</dd></div>
+          <div><dt>メニュー</dt><dd>3品だけ。全メニューは別ページに回しました。迷う人向けに「初めてならオムライス」と一行添えています</dd></div>
+          <div><dt>家族連れ向け</dt><dd>子ども用の椅子と取り皿、ベビーカーで入れるか。営業時間のすぐ下に一行でまとめました</dd></div>
           <div><dt>ボタン</dt><dd>電話と地図。スクロールしても画面の下に残ります</dd></div>
-          <div><dt>載せないもの</dt><dd>店主のあいさつ文と、長いこだわり紹介。読まれないので、メニュー写真のキャプションに一行ずつ分けました</dd></div>
-          <div><dt>書体・色</dt><dd style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">見出しは明朝、本文はゴシック。<span class="sw"><i style="background:#1A120D"></i><i style="background:#C2412A"></i><i style="background:#FBF6EE"></i></span></dd></div>
+          <div><dt>載せないもの</dt><dd>店の歴史の長い読み物と、シェフの経歴。読まれないので、店内写真とメニュー写真のキャプションに一行ずつ分けました</dd></div>
+          <div><dt>書体・色</dt><dd style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">見出しは明朝、本文はゴシック。<span class="sw"><i style="background:#2B1D14"></i><i style="background:#E3B04B"></i><i style="background:#FBF6EE"></i></span></dd></div>
         </dl>
       </div>
     </article>
