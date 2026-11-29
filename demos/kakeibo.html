@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>かんたん家計簿（デモ）｜しいな</title>
+<style>
+:root{
+  --ink:#24323a;--sub:#5c6b73;--line:#e3e8ea;--bg:#f7f8f6;--card:#fff;
+  --accent:#2f7d6d;--accent-soft:#e6f2ef;--radius:14px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:"Hiragino Sans","Noto Sans JP","Yu Gothic",sans-serif;color:var(--ink);background:var(--bg);line-height:1.8;font-size:16px;overflow-wrap:anywhere}
+a{color:var(--accent)}
+.wrap{max-width:880px;margin:0 auto;padding:0 18px}
+.top{background:#fff;border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px}
+.brand{font-weight:700;font-size:18px;color:var(--ink);text-decoration:none;letter-spacing:.1em}
+.top nav{display:flex;gap:12px;flex-wrap:wrap;justify-content:flex-end}
+.top nav a{font-size:13px;color:var(--sub);text-decoration:none}
+.top nav a[aria-current]{color:var(--accent);font-weight:700}
+.hero{padding:40px 0 22px}
+.tag{display:inline-block;font-size:12px;font-weight:700;color:var(--accent);background:var(--accent-soft);padding:3px 10px;border-radius:99px;letter-spacing:.05em}
+h1{font-size:clamp(24px,6.4vw,34px);line-height:1.4;margin:12px 0 10px}
+.lead{color:var(--sub);margin:0}
+section{padding:22px 0}
+h2{font-size:20px;margin:0 0 14px;padding-left:12px;border-left:4px solid var(--accent);line-height:1.4}
+h3{font-size:16px;margin:0 0 6px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+.card p{margin:0;color:var(--sub);font-size:14px}
+a.card{display:block;text-decoration:none;color:inherit;transition:border-color .15s}
+a.card:hover{border-color:var(--accent)}
+.more{display:inline-block;margin-top:10px;font-size:13px;font-weight:700;color:var(--accent)}
+ul.check{list-style:none;padding:0;margin:0}
+ul.check li{position:relative;padding:8px 0 8px 26px;border-bottom:1px dashed var(--line)}
+ul.check li::before{content:"";position:absolute;left:4px;top:17px;width:10px;height:6px;border-left:2px solid var(--accent);border-bottom:2px solid var(--accent);transform:rotate(-45deg)}
+ol.flow{list-style:none;counter-reset:f;padding:0;margin:0;display:grid;gap:10px}
+ol.flow li{counter-increment:f;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:12px 14px 12px 54px;position:relative}
+ol.flow li::before{content:counter(f);position:absolute;left:14px;top:12px;width:28px;height:28px;border-radius:50%;background:var(--accent);color:#fff;font-weight:700;display:grid;place-items:center;font-size:14px}
+ol.flow b{display:block}
+ol.flow span{color:var(--sub);font-size:14px}
+.btn{display:inline-block;background:var(--accent);color:#fff;text-decoration:none;font-weight:700;padding:12px 22px;border-radius:99px;border:0;font-size:15px;cursor:pointer}
+.btn.ghost{background:#fff;color:var(--accent);border:2px solid var(--accent)}
+.btn.small{padding:8px 16px;font-size:14px}
+.note{font-size:13px;color:var(--sub)}
+.sample{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin:10px 0}
+.sample p{margin:4px 0}
+.telop{color:var(--sub);font-size:13px;margin:-2px 0 8px!important}
+.cta{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:22px;text-align:center}
+.cta p{margin:0 0 6px}
+.foot{padding:28px 0 40px;text-align:center;color:var(--sub);font-size:13px}
+.foot a{color:var(--sub)}
+/* demo tools */
+.tool{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:16px}
+input,select,textarea,button{font:inherit}
+input[type=text],input[type=number],input[type=date],select,textarea{width:100%;padding:10px;border:1px solid #cfd8db;border-radius:10px;background:#fff;color:var(--ink);min-width:0}
+textarea{min-height:150px;font-family:ui-monospace,Menlo,monospace;font-size:13px}
+label{font-size:13px;color:var(--sub);display:block}
+.row{display:grid;gap:10px;grid-template-columns:1fr 1fr}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}
+.stat{background:var(--accent-soft);border-radius:10px;padding:10px;text-align:center}
+.stat b{display:block;font-size:18px}
+.stat span{font-size:12px;color:var(--sub)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:var(--accent-soft);white-space:nowrap}
+td.num,th.num{text-align:right;white-space:nowrap}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.del{background:none;border:0;color:#b5524a;cursor:pointer;font-size:13px;white-space:nowrap;padding:0}
+td.nw{white-space:nowrap}
+.err{color:#b5524a;font-size:14px}
+@media (max-width:420px){
+  .wrap{padding:0 14px}
+  .row{grid-template-columns:1fr}
+  .hero{padding:30px 0 18px}
+  .top nav{gap:8px}
+  .top nav a{font-size:12px}
+  .stat b{font-size:16px}
+}
+table.nw3 td:nth-child(-n+3){white-space:nowrap}
+
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><span class="brand">しいな</span></div></header>
+
+<div class="wrap">
+  <div class="hero">
+    <span class="tag">デモ</span>
+    <h1>かんたん家計簿</h1>
+    <p class="lead">入力すると残高とカテゴリ別の合計がすぐ反映されます。データはこの端末のブラウザ内にだけ保存されます。</p>
+  </div>
+
+  <section>
+    <form class="tool" id="form">
+      <div class="row">
+        <div><label for="date">日付</label><input type="date" id="date" required></div>
+        <div><label for="type">種類</label>
+          <select id="type"><option value="out">支出</option><option value="in">収入</option></select></div>
+        <div><label for="cat">カテゴリ</label>
+          <select id="cat"><option>食費</option><option>日用品</option><option>交通</option><option>住まい</option><option>趣味</option><option>給与</option><option>その他</option></select></div>
+        <div><label for="amount">金額（円）</label><input type="number" id="amount" min="1" step="1" inputmode="numeric" required></div>
+      </div>
+      <div style="margin-top:10px"><label for="memo">メモ</label><input type="text" id="memo" maxlength="40" placeholder="任意"></div>
+      <div class="actions">
+        <button class="btn" type="submit">追加する</button>
+        <button class="btn ghost" type="button" id="sample">例を入れる</button>
+        <button class="btn ghost" type="button" id="clear">全て消す</button>
+      </div>
+    </form>
+  </section>
+
+  <section>
+    <h2>今月のまとめ</h2>
+    <div class="row" style="margin-bottom:10px"><div><label for="month">表示する月</label><input type="month" id="month" style="width:100%;padding:10px;border:1px solid #cfd8db;border-radius:10px"></div></div>
+    <div class="stats">
+      <div class="stat"><b id="sIn">0</b><span>収入</span></div>
+      <div class="stat"><b id="sOut">0</b><span>支出</span></div>
+      <div class="stat"><b id="sBal">0</b><span>残高</span></div>
+    </div>
+    <div class="scroll"><table id="catTable"><thead><tr><th>カテゴリ（支出）</th><th class="num">合計</th><th class="num">割合</th></tr></thead><tbody></tbody></table></div>
+  </section>
+
+  <section>
+    <h2>明細</h2>
+    <div class="scroll"><table id="list"><thead><tr><th>日付</th><th>カテゴリ</th><th>メモ</th><th class="num">金額</th><th></th></tr></thead><tbody></tbody></table></div>
+    <p class="note" id="empty">まだ入力がありません。「例を入れる」で動きを試せます。</p>
+  </section>
+</div>
+
+<footer class="foot"><div class="wrap">© しいな</div></footer>
+
+<script>
+(function(){
+  var KEY='shiina-kakeibo-demo';
+  var items=[];
+  try{items=JSON.parse(localStorage.getItem(KEY))||[];}catch(e){items=[];}
+  var $=function(id){return document.getElementById(id);};
+  var yen=function(n){return n.toLocaleString('ja-JP')+'円';};
+  var today=new Date(), pad=function(n){return String(n).padStart(2,'0');};
+  var todayStr=today.getFullYear()+'-'+pad(today.getMonth()+1)+'-'+pad(today.getDate());
+  $('date').value=todayStr; $('month').value=todayStr.slice(0,7);
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(items));}catch(e){}}
+  function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+  function render(){
+    var m=$('month').value;
+    var rows=items.filter(function(x){return !m||x.date.slice(0,7)===m;}).sort(function(a,b){return a.date<b.date?1:-1;});
+    var inSum=0,outSum=0,cats={};
+    rows.forEach(function(x){ if(x.type==='in'){inSum+=x.amount;} else {outSum+=x.amount; cats[x.cat]=(cats[x.cat]||0)+x.amount;} });
+    $('sIn').textContent=yen(inSum); $('sOut').textContent=yen(outSum); $('sBal').textContent=yen(inSum-outSum);
+    var ct=$('catTable').tBodies[0]; ct.innerHTML='';
+    Object.keys(cats).sort(function(a,b){return cats[b]-cats[a];}).forEach(function(c){
+      var pct=outSum?Math.round(cats[c]/outSum*100):0;
+      ct.insertAdjacentHTML('beforeend','<tr><td>'+esc(c)+'</td><td class="num">'+yen(cats[c])+'</td><td class="num">'+pct+'%</td></tr>');
+    });
+    if(!Object.keys(cats).length) ct.innerHTML='<tr><td colspan="3" class="note">支出はまだありません</td></tr>';
+    var lt=$('list').tBodies[0]; lt.innerHTML='';
+    rows.forEach(function(x){
+      var sign=x.type==='in'?'+':'−';
+      lt.insertAdjacentHTML('beforeend','<tr><td class="nw">'+esc(x.date.slice(5).replace('-','/'))+'</td><td class="nw">'+esc(x.cat)+'</td><td>'+esc(x.memo||'')+'</td><td class="num">'+sign+yen(x.amount)+'</td><td><button class="del" data-id="'+x.id+'" aria-label="削除">削除</button></td></tr>');
+    });
+    $('empty').style.display=rows.length?'none':'block';
+  }
+  $('form').addEventListener('submit',function(e){
+    e.preventDefault();
+    var a=parseInt($('amount').value,10);
+    if(!$('date').value||!(a>0))return;
+    items.push({id:Date.now()+Math.random(),date:$('date').value,type:$('type').value,cat:$('cat').value,amount:a,memo:$('memo').value.trim()});
+    save(); $('amount').value=''; $('memo').value=''; $('month').value=$('date').value.slice(0,7); render();
+  });
+  $('list').addEventListener('click',function(e){
+    var id=e.target.getAttribute('data-id'); if(!id)return;
+    items=items.filter(function(x){return String(x.id)!==id;}); save(); render();
+  });
+  $('sample').addEventListener('click',function(){
+    var m=$('month').value||todayStr.slice(0,7);
+    [['01','in','給与',220000,'今月分'],['03','out','住まい',68000,'家賃'],['05','out','食費',3200,'スーパー'],['08','out','交通',1500,'ICチャージ'],['12','out','日用品',980,'洗剤'],['15','out','食費',2650,'外食'],['20','out','趣味',4500,'本']].forEach(function(s,i){
+      items.push({id:Date.now()+i+Math.random(),date:m+'-'+s[0],type:s[1],cat:s[2],amount:s[3],memo:s[4]});
+    });
+    save(); render();
+  });
+  $('clear').addEventListener('click',function(){ if(confirm('入力をすべて消しますか？')){items=[];save();render();} });
+  $('month').addEventListener('change',render);
+  render();
+})();
+</script>
+<div class="wrap"><p class="note" style="margin:24px 0 32px">これは動作確認用のデモです。実際の納品では、ご要望に合わせて項目や見た目を調整します。</p></div>
+</body>
+</html>
