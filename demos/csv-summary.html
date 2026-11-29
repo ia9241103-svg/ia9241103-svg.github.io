@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CSVかんたん集計（デモ）｜しいな</title>
+<style>
+:root{
+  --ink:#24323a;--sub:#5c6b73;--line:#e3e8ea;--bg:#f7f8f6;--card:#fff;
+  --accent:#2f7d6d;--accent-soft:#e6f2ef;--radius:14px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:"Hiragino Sans","Noto Sans JP","Yu Gothic",sans-serif;color:var(--ink);background:var(--bg);line-height:1.8;font-size:16px;overflow-wrap:anywhere}
+a{color:var(--accent)}
+.wrap{max-width:880px;margin:0 auto;padding:0 18px}
+.top{background:#fff;border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px}
+.brand{font-weight:700;font-size:18px;color:var(--ink);text-decoration:none;letter-spacing:.1em}
+.top nav{display:flex;gap:12px;flex-wrap:wrap;justify-content:flex-end}
+.top nav a{font-size:13px;color:var(--sub);text-decoration:none}
+.top nav a[aria-current]{color:var(--accent);font-weight:700}
+.hero{padding:40px 0 22px}
+.tag{display:inline-block;font-size:12px;font-weight:700;color:var(--accent);background:var(--accent-soft);padding:3px 10px;border-radius:99px;letter-spacing:.05em}
+h1{font-size:clamp(24px,6.4vw,34px);line-height:1.4;margin:12px 0 10px}
+.lead{color:var(--sub);margin:0}
+section{padding:22px 0}
+h2{font-size:20px;margin:0 0 14px;padding-left:12px;border-left:4px solid var(--accent);line-height:1.4}
+h3{font-size:16px;margin:0 0 6px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+.card p{margin:0;color:var(--sub);font-size:14px}
+a.card{display:block;text-decoration:none;color:inherit;transition:border-color .15s}
+a.card:hover{border-color:var(--accent)}
+.more{display:inline-block;margin-top:10px;font-size:13px;font-weight:700;color:var(--accent)}
+ul.check{list-style:none;padding:0;margin:0}
+ul.check li{position:relative;padding:8px 0 8px 26px;border-bottom:1px dashed var(--line)}
+ul.check li::before{content:"";position:absolute;left:4px;top:17px;width:10px;height:6px;border-left:2px solid var(--accent);border-bottom:2px solid var(--accent);transform:rotate(-45deg)}
+ol.flow{list-style:none;counter-reset:f;padding:0;margin:0;display:grid;gap:10px}
+ol.flow li{counter-increment:f;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:12px 14px 12px 54px;position:relative}
+ol.flow li::before{content:counter(f);position:absolute;left:14px;top:12px;width:28px;height:28px;border-radius:50%;background:var(--accent);color:#fff;font-weight:700;display:grid;place-items:center;font-size:14px}
+ol.flow b{display:block}
+ol.flow span{color:var(--sub);font-size:14px}
+.btn{display:inline-block;background:var(--accent);color:#fff;text-decoration:none;font-weight:700;padding:12px 22px;border-radius:99px;border:0;font-size:15px;cursor:pointer}
+.btn.ghost{background:#fff;color:var(--accent);border:2px solid var(--accent)}
+.btn.small{padding:8px 16px;font-size:14px}
+.note{font-size:13px;color:var(--sub)}
+.sample{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin:10px 0}
+.sample p{margin:4px 0}
+.telop{color:var(--sub);font-size:13px;margin:-2px 0 8px!important}
+.cta{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:22px;text-align:center}
+.cta p{margin:0 0 6px}
+.foot{padding:28px 0 40px;text-align:center;color:var(--sub);font-size:13px}
+.foot a{color:var(--sub)}
+/* demo tools */
+.tool{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:16px}
+input,select,textarea,button{font:inherit}
+input[type=text],input[type=number],input[type=date],select,textarea{width:100%;padding:10px;border:1px solid #cfd8db;border-radius:10px;background:#fff;color:var(--ink);min-width:0}
+textarea{min-height:150px;font-family:ui-monospace,Menlo,monospace;font-size:13px}
+label{font-size:13px;color:var(--sub);display:block}
+.row{display:grid;gap:10px;grid-template-columns:1fr 1fr}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}
+.stat{background:var(--accent-soft);border-radius:10px;padding:10px;text-align:center}
+.stat b{display:block;font-size:18px}
+.stat span{font-size:12px;color:var(--sub)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:var(--accent-soft);white-space:nowrap}
+td.num,th.num{text-align:right;white-space:nowrap}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.del{background:none;border:0;color:#b5524a;cursor:pointer;font-size:13px;white-space:nowrap;padding:0}
+td.nw{white-space:nowrap}
+.err{color:#b5524a;font-size:14px}
+@media (max-width:420px){
+  .wrap{padding:0 14px}
+  .row{grid-template-columns:1fr}
+  .hero{padding:30px 0 18px}
+  .top nav{gap:8px}
+  .top nav a{font-size:12px}
+  .stat b{font-size:16px}
+}
+table.nw3 td:nth-child(-n+3){white-space:nowrap}
+
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><span class="brand">しいな</span></div></header>
+
+<div class="wrap">
+  <div class="hero">
+    <span class="tag">デモ</span>
+    <h1>CSVかんたん集計</h1>
+    <p class="lead">1行目を見出しにしたCSVを貼り付け、「まとめる項目」と「集計する数値」を選ぶだけで集計表ができます。データはこのページの中だけで処理されます。</p>
+  </div>
+
+  <section class="tool">
+    <label for="src">CSVを貼り付け（またはファイルを選択）</label>
+    <textarea id="src" spellcheck="false"></textarea>
+    <div class="actions">
+      <button class="btn ghost small" type="button" id="sample">例を入れる</button>
+      <label class="btn ghost small" style="display:inline-block;color:var(--accent)">ファイルを選ぶ<input type="file" id="file" accept=".csv,text/csv" hidden></label>
+    </div>
+    <div class="row" style="margin-top:12px">
+      <div><label for="key">まとめる項目</label><select id="key"></select></div>
+      <div><label for="val">集計する数値</label><select id="val"></select></div>
+    </div>
+    <div class="actions"><button class="btn" type="button" id="run">集計する</button></div>
+    <p class="err" id="err" hidden></p>
+  </section>
+
+  <section id="out" hidden>
+    <h2>集計結果</h2>
+    <p class="note" id="meta"></p>
+    <div class="scroll"><table id="result"><thead><tr><th id="hKey"></th><th class="num">件数</th><th class="num">合計</th><th class="num">平均</th></tr></thead><tbody></tbody><tfoot></tfoot></table></div>
+    <div class="actions"><button class="btn ghost small" type="button" id="dl">結果をCSVで保存</button></div>
+  </section>
+</div>
+
+<footer class="foot"><div class="wrap">© しいな</div></footer>
+
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id);};
+  var SAMPLE='日付,店舗,商品,数量,売上\n2026/11/01,本店,コーヒー豆,3,4500\n2026/11/01,駅前店,ドリップバッグ,10,3000\n2026/11/02,本店,ドリップバッグ,6,1800\n2026/11/02,駅前店,コーヒー豆,2,3000\n2026/11/03,本店,マグカップ,1,2200\n2026/11/03,駅前店,コーヒー豆,4,6000\n2026/11/04,本店,コーヒー豆,"1",1500\n2026/11/04,駅前店,マグカップ,2,4400';
+  var data={head:[],rows:[]};
+  function parse(text){
+    var rows=[],row=[],f='',q=false,i,c;
+    text=text.replace(/^﻿/,'');
+    for(i=0;i<text.length;i++){
+      c=text[i];
+      if(q){ if(c==='"'){ if(text[i+1]==='"'){f+='"';i++;} else q=false; } else f+=c; }
+      else if(c==='"') q=true;
+      else if(c===','){row.push(f);f='';}
+      else if(c==='\n'||c==='\r'){ if(c==='\r'&&text[i+1]==='\n')i++; row.push(f);f=''; rows.push(row);row=[]; }
+      else f+=c;
+    }
+    if(f!==''||row.length){row.push(f);rows.push(row);}
+    return rows.filter(function(r){return r.some(function(x){return x.trim()!=='';});});
+  }
+  function num(s){ var t=String(s).replace(/[,，円¥\s]/g,'').replace(/[０-９．－]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-0xFEE0);}); return t!==''&&isFinite(t)?Number(t):NaN; }
+  function load(){
+    var rows=parse($('src').value);
+    data.head=rows[0]||[]; data.rows=rows.slice(1);
+    var k=$('key'),v=$('val'); k.innerHTML='';v.innerHTML='';
+    data.head.forEach(function(h,i){
+      var label=h.trim()||('列'+(i+1));
+      k.add(new Option(label,i));
+      var isNum=data.rows.length&&data.rows.every(function(r){return r[i]===undefined||r[i].trim()===''||!isNaN(num(r[i]));});
+      if(isNum) v.add(new Option(label,i));
+    });
+    if(v.options.length) v.selectedIndex=v.options.length-1;
+    // 既定の「まとめる項目」: 数値でない列のうち、種類の数が最も少ない（2以上）列
+    var best=null,bestN=Infinity;
+    Array.prototype.forEach.call(k.options,function(o){
+      if(Array.prototype.some.call(v.options,function(p){return p.value===o.value;}))return;
+      var set={}; data.rows.forEach(function(r){set[(r[+o.value]||'').trim()]=1;});
+      var n=Object.keys(set).length; if(n>1&&n<bestN){bestN=n;best=o.value;}
+    });
+    if(best!==null) k.value=best;
+  }
+  function fmt(n){return (Math.round(n*100)/100).toLocaleString('ja-JP');}
+  function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+  var last=[];
+  function run(){
+    var err=$('err'); err.hidden=true;
+    if(!data.rows.length){err.textContent='データが見つかりません。1行目を見出しにしたCSVを貼り付けてください。';err.hidden=false;$('out').hidden=true;return;}
+    if(!$('val').options.length){err.textContent='数値の列が見つかりません。';err.hidden=false;$('out').hidden=true;return;}
+    var ki=+$('key').value, vi=+$('val').value, g={}, order=[], skipped=0, total=0, cnt=0;
+    data.rows.forEach(function(r){
+      var key=(r[ki]||'').trim()||'（空欄）', n=num(r[vi]);
+      if(isNaN(n)){skipped++;return;}
+      if(!g[key]){g[key]={c:0,s:0};order.push(key);}
+      g[key].c++; g[key].s+=n; total+=n; cnt++;
+    });
+    order.sort(function(a,b){return g[b].s-g[a].s;});
+    $('hKey').textContent=$('key').selectedOptions[0].text;
+    var tb=$('result').tBodies[0]; tb.innerHTML=''; last=[];
+    order.forEach(function(k){
+      var o=g[k]; last.push([k,o.c,o.s,o.s/o.c]);
+      tb.insertAdjacentHTML('beforeend','<tr><td>'+esc(k)+'</td><td class="num">'+o.c+'</td><td class="num">'+fmt(o.s)+'</td><td class="num">'+fmt(o.s/o.c)+'</td></tr>');
+    });
+    $('result').tFoot.innerHTML='<tr><th>合計</th><th class="num">'+cnt+'</th><th class="num">'+fmt(total)+'</th><th class="num">'+(cnt?fmt(total/cnt):'-')+'</th></tr>';
+    $('meta').textContent=data.rows.length+'行を読み込み、'+order.length+'グループに集計しました。'+(skipped?'（数値でない'+skipped+'行は除外）':'');
+    $('out').hidden=false;
+  }
+  function download(){
+    var q=function(s){s=String(s);return /[",\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s;};
+    var lines=[[ $('hKey').textContent,'件数','合計','平均']].concat(last.map(function(r){return [r[0],r[1],r[2],Math.round(r[3]*100)/100];}));
+    var csv='﻿'+lines.map(function(r){return r.map(q).join(',');}).join('\r\n');
+    var a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'})); a.download='集計結果.csv'; document.body.appendChild(a); a.click(); a.remove();
+  }
+  $('sample').addEventListener('click',function(){$('src').value=SAMPLE;load();run();});
+  $('src').addEventListener('input',load);
+  $('file').addEventListener('change',function(e){
+    var f=e.target.files[0]; if(!f)return;
+    var r=new FileReader(); r.onload=function(){$('src').value=r.result;load();}; r.readAsText(f);
+  });
+  $('run').addEventListener('click',run);
+  $('key').addEventListener('change',function(){if(!$('out').hidden)run();});
+  $('val').addEventListener('change',function(){if(!$('out').hidden)run();});
+  $('dl').addEventListener('click',download);
+})();
+</script>
+<div class="wrap"><p class="note" style="margin:24px 0 32px">これは動作確認用のデモです。実際の納品では、ご要望に合わせて項目や見た目を調整します。</p></div>
+</body>
+</html>
