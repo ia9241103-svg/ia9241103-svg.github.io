@@ -89,9 +89,31 @@ table.nw3 td:nth-child(-n+3){white-space:nowrap}
 .flag.fix{background:var(--accent-soft);color:var(--accent)}
 tr.isdup td{background:#fdf6f5}
 .opts{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:10px}
-.opts label{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--ink)}
+.opts label{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--ink);min-height:40px;cursor:pointer}
+.opts input[type=checkbox]{width:20px;height:20px;margin:0;accent-color:var(--accent);flex:none}
+@media (max-width:600px){#src{font-size:16px}}
 .stats.four{grid-template-columns:repeat(4,1fr)}
 @media (max-width:420px){.stats.four{grid-template-columns:repeat(2,1fr)}}
+#src{white-space:pre;overflow-x:auto;overflow-wrap:normal}
+#out td{overflow-wrap:break-word}
+#out td.chg{background:#f3faf8}
+#out td.chg small{display:block;color:var(--sub);font-size:11px;text-decoration:line-through}
+#out td.chg small.sp{text-decoration:none}
+tr.isdup td.chg{background:#fdf6f5}
+.stale{color:#8a6200;font-size:13px;margin:6px 0 0}
+.stale:empty{display:none}
+@media (max-width:600px){
+  #out thead{display:none}
+  #out,#out tbody,#out tr,#out td{display:block}
+  #out tr{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:10px;background:#fff}
+  #out tr.isdup{background:#fdf6f5}
+  #out td{border:0;padding:2px 0;display:grid;grid-template-columns:5.5em 1fr;gap:8px;background:transparent!important}
+  #out td::before{content:attr(data-l);color:var(--sub);font-size:12px;padding-top:2px}
+  #out td.ln{display:flex;justify-content:space-between;align-items:center;font-weight:700;border-bottom:1px dashed var(--line);padding-bottom:6px;margin-bottom:4px}
+  #out td.ln::before{content:none}
+  #out td.fl{display:block;padding-top:4px}
+  #out td.fl::before{content:none}
+}
 
 </style>
 </head>
@@ -121,6 +143,7 @@ tr.isdup td{background:#fdf6f5}
         <button class="btn ghost" type="button" id="dl" disabled>CSVで保存</button>
       </div>
       <p class="err" id="err" role="alert"></p>
+      <p class="stale" id="stale"></p>
     </div>
   </section>
 
@@ -135,6 +158,7 @@ tr.isdup td{background:#fdf6f5}
     <div class="scroll"><table id="out"><thead></thead><tbody></tbody></table></div>
     <p class="note" id="empty">「例を入れる」→「整形する」で動きを試せます。重複は、会社名（表記をそろえた後）・電話番号・メールのいずれかが一致した行を対象にしています。</p>
   </section>
+  <p class="note" style="margin:24px 0 8px">これは動作確認用のデモです。実際の納品では、ご要望に合わせて項目や見た目を調整します。</p>
 </div>
 <footer class="foot"><div class="wrap">© しいな</div></footer>
 
@@ -165,7 +189,7 @@ tr.isdup td{background:#fdf6f5}
   function fmtTel(s){
     var d=s.replace(/[^0-9]/g,'');
     if(!d)return s;
-    if(/^0[789]0\d{8}$/.test(d))return d.slice(0,3)+'-'+d.slice(3,7)+'-'+d.slice(7);
+    if(/^0[5789]0\d{8}$/.test(d))return d.slice(0,3)+'-'+d.slice(3,7)+'-'+d.slice(7);
     if(/^0120\d{6}$/.test(d))return d.slice(0,4)+'-'+d.slice(4,7)+'-'+d.slice(7);
     if(/^0[36]\d{8}$/.test(d))return d.slice(0,2)+'-'+d.slice(2,6)+'-'+d.slice(6);
     if(/^0\d{9}$/.test(d))return d.slice(0,3)+'-'+d.slice(3,6)+'-'+d.slice(6);
@@ -185,8 +209,11 @@ tr.isdup td{background:#fdf6f5}
     var head=rows[0].map(function(h){return h.trim();}), kinds=head.map(colKind);
     var o={zen:$('oZen').checked,tel:$('oTel').checked,corp:$('oCorp').checked,drop:$('oDrop').checked};
     var seen={},fixN=0,dupN=0,badN=0,data=[];
+    var skipped=0;
     rows.slice(1).forEach(function(r,ri){
-      var cells=[],flags=[],fixed=false,dupOf=null;
+      if(!r.some(function(c){return c.trim()!=='';})){skipped++;return;}
+      var cells=[],origs=[],flags=[],fixed=false,dupOf=null;
+      if(r.length!==head.length)flags.push(['bad','列数が見出しと違う（'+r.length+'列）']);
       head.forEach(function(h,ci){
         var v=(r[ci]||''),orig=v;
         v=v.trim().replace(/\s+/g,' ');
@@ -197,6 +224,7 @@ tr.isdup td{background:#fdf6f5}
         if(k==='mail'){ v=v.toLowerCase(); if(v&&!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/.test(v))flags.push(['bad','メール形式']); }
         if(!v&&(k==='corp'||k==='tel'))flags.push(['bad',h+'が空欄']);
         if(v!==orig)fixed=true;
+        origs.push(v!==orig?(v===orig.trim()?'（前後の空白を削除）':orig):null); /* 表示用 */
         if(v&&(k==='corp'||k==='tel'||k==='mail')){
           var kk=k+':'+(k==='tel'?v.replace(/[^0-9]/g,''):key(v));
           if(seen[kk]!=null&&dupOf==null)dupOf=seen[kk]; else if(seen[kk]==null)seen[kk]=ri+2;
@@ -206,26 +234,32 @@ tr.isdup td{background:#fdf6f5}
       if(fixed){fixN++;flags.unshift(['fix','表記を修正']);}
       if(dupOf!=null){dupN++;flags.unshift(['dup',dupOf+'行目と重複']);}
       if(flags.some(function(f){return f[0]==='bad';}))badN++;
-      data.push({line:ri+2,cells:cells,flags:flags,dup:dupOf!=null});
+      data.push({line:ri+2,cells:cells,origs:origs,flags:flags,dup:dupOf!=null});
     });
+    if(!data.length){$('err').textContent='データ行がすべて空でした。';return;}
+    if(skipped)$('err').textContent='空の行を'+skipped+'行とばしました。';
     result={head:head,data:data,drop:o.drop};
     $('sAll').textContent=data.length; $('sFix').textContent=fixN; $('sDup').textContent=dupN; $('sBad').textContent=badN;
+    $('stale').textContent='';
     var th='<tr><th>行</th>'+head.map(function(h){return '<th>'+esc(h)+'</th>';}).join('')+'<th>チェック</th></tr>';
     $('out').tHead.innerHTML=th;
     $('out').tBodies[0].innerHTML=data.map(function(d){
-      return '<tr'+(d.dup?' class="isdup"':'')+'><td class="nw">'+d.line+'</td>'+d.cells.map(function(c){return '<td>'+esc(c)+'</td>';}).join('')+'<td>'+(d.flags.map(function(f){return '<span class="flag '+f[0]+'">'+esc(f[1])+'</span>';}).join('')||'<span class="note">OK</span>')+'</td></tr>';
+      return '<tr'+(d.dup?' class="isdup"':'')+'><td class="nw ln">'+d.line+'行目</td>'+d.cells.map(function(c,ci){var o=d.origs[ci];return '<td data-l="'+esc(head[ci])+'"'+(o!=null?' class="chg" title="元：'+esc(o)+'"':'')+'><span>'+esc(c)+(o==null?'':o.charAt(0)==='（'&&o.indexOf('（前後の空白')===0?'<small class="sp">前後の空白を削除</small>':'<small>元：'+esc(o||'（空白）')+'</small>')+'</span></td>';}).join('')+'<td class="fl">'+(d.flags.map(function(f){return '<span class="flag '+f[0]+'">'+esc(f[1])+'</span>';}).join('')||'<span class="note">OK</span>')+'</td></tr>';
     }).join('');
     $('empty').style.display='none'; $('dl').disabled=false;
   }
   function csvCell(s){s=String(s);return /[",\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s;}
   $('dl').addEventListener('click',function(){
     if(!result)return;
-    var lines=[result.head.concat(['チェック']).map(csvCell).join(',')];
-    result.data.forEach(function(d){ if(result.drop&&d.dup)return; lines.push(d.cells.concat([d.flags.map(function(f){return f[1];}).join(' / ')]).map(csvCell).join(',')); });
+    var lines=[['元の行'].concat(result.head,['チェック']).map(csvCell).join(',')];
+    result.data.forEach(function(d){ if(result.drop&&d.dup)return; lines.push([d.line].concat(d.cells,[d.flags.map(function(f){return f[1];}).join(' / ')]).map(csvCell).join(',')); });
     var blob=new Blob(['﻿'+lines.join('\r\n')],{type:'text/csv'});
     var a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='list-cleaned.csv'; document.body.appendChild(a); a.click(); setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},500);
   });
   $('run').addEventListener('click',run);
+  function stale(){ if(result){$('stale').textContent='入力または設定が変わりました。「整形する」を押すと結果に反映されます。';} }
+  $('src').addEventListener('input',stale);
+  ['oZen','oTel','oCorp','oDrop'].forEach(function(id){$(id).addEventListener('change',stale);});
   $('sample').addEventListener('click',function(){
     $('src').value=['会社名,電話番号,メール,住所','（株）さくら工務店,０３１２３４５６７８,INFO@sakura-koumuten.example,東京都練馬区','さくら工務店株式会社,03-1234-5678,info@sakura-koumuten.example,東京都練馬区','㈲みなと商店,045 222 3333,minato@shop.example,神奈川県横浜市','ひかり歯科クリニック,090123456,hikari@clinic,大阪府大阪市','  あおば不動産 ,0120-123-456,aoba@realestate.example,北海道札幌市','ことり食堂,,kotori@food.example,愛知県名古屋市'].join('\n');
     run();
@@ -233,6 +267,5 @@ tr.isdup td{background:#fdf6f5}
 })();
 </script>
 
-<div class="wrap"><p class="note" style="margin:24px 0 32px">これは動作確認用のデモです。実際の納品では、ご要望に合わせて項目や見た目を調整します。</p></div>
 </body>
 </html>

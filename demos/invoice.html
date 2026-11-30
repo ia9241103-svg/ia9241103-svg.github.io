@@ -83,7 +83,7 @@ td.nw{white-space:nowrap}
 table.nw3 td:nth-child(-n+3){white-space:nowrap}
 
 
-.items td{padding:6px 4px}
+.items td{padding:6px 4px;vertical-align:middle}
 .items input{padding:8px}
 .items .q{width:70px}.items .p{width:110px}
 .items select{padding:8px;width:auto}
@@ -99,6 +99,30 @@ table.nw3 td:nth-child(-n+3){white-space:nowrap}
 .seg{display:inline-flex;border:2px solid var(--accent);border-radius:99px;overflow:hidden}
 .seg button{background:#fff;color:var(--accent);border:0;padding:6px 16px;font-weight:700;cursor:pointer}
 .seg button[aria-pressed=true]{background:var(--accent);color:#fff}
+.items td:first-child input{min-width:150px}
+.doc .issuer{text-align:right}
+.warn{color:#b5524a;font-size:13px;margin:6px 0 0}
+.warn:empty{display:none}
+@media (max-width:600px){
+  .items thead{display:none}
+  .items,.items tbody{display:block}
+  .items tr{display:grid;grid-template-columns:1fr 1.4fr 1fr;gap:6px 8px;padding:10px 0;border-bottom:1px solid var(--line)}
+  .items td{border:0;padding:0}
+  .items td:first-child{grid-column:1/-1}
+  .items td:first-child input{min-width:0}
+  .items .q,.items .p,.items select{width:100%}
+  .items td.num{grid-column:1/3;align-self:center;text-align:left;font-weight:700}
+  .items td.num::before{content:"金額 ";font-weight:400;color:var(--sub);font-size:13px}
+  .items td:last-child{align-self:center;text-align:right}
+  .items td[data-l]::before{content:attr(data-l);display:block;font-size:12px;color:var(--sub)}
+  .doc{padding:20px 16px}
+  .doc .issuer{text-align:left;width:100%}
+  /* iPhoneで入力時に画面が拡大されないよう16px、削除はタップしやすい大きさに */
+  .items input,.items select,#memo{font-size:16px!important}
+  .items .del{padding:10px 4px 10px 12px;min-height:44px}
+}
+.doc h3{padding-left:.4em}
+.items .del{padding:10px 6px;min-height:40px}
 @media print{
   body{background:#fff}
   .top,.hero,.edit,.foot,.wrap>.note,.noprint{display:none!important}
@@ -122,13 +146,15 @@ table.nw3 td:nth-child(-n+3){white-space:nowrap}
     <div class="tool">
       <div class="actions" style="margin:0 0 12px"><div class="seg" role="group" aria-label="書類の種類"><button type="button" data-kind="見積書" aria-pressed="true">見積書</button><button type="button" data-kind="請求書" aria-pressed="false">請求書</button></div></div>
       <div class="row">
-        <div><label for="to">宛先</label><input type="text" id="to" maxlength="40" placeholder="例：株式会社〇〇"></div>
+        <div><label for="to">宛先</label><div style="display:flex;gap:6px"><input type="text" id="to" maxlength="40" placeholder="例：株式会社〇〇"><select id="honor" aria-label="敬称" style="width:auto"><option>御中</option><option>様</option></select></div></div>
         <div><label for="subject">件名</label><input type="text" id="subject" maxlength="60" placeholder="例：ホームページ制作"></div>
         <div><label for="issued">発行日</label><input type="date" id="issued"></div>
         <div><label for="due" id="dueLabel">有効期限</label><input type="date" id="due"></div>
         <div><label for="from">発行者</label><input type="text" id="from" maxlength="40" value="しいな"></div>
         <div><label for="no">書類番号</label><input type="text" id="no" maxlength="20"></div>
+        <div><label for="reg">登録番号（インボイス・任意）</label><input type="text" id="reg" maxlength="14" placeholder="例：T1234567890123" autocomplete="off"></div>
       </div>
+      <p class="warn" id="warn" role="alert"></p>
       <h3 style="margin:16px 0 4px">明細</h3>
       <div class="scroll"><table class="items" id="items"><thead><tr><th>品目</th><th>数量</th><th>単価（税抜）</th><th>税率</th><th class="num">金額</th><th></th></tr></thead><tbody></tbody></table></div>
       <div class="actions">
@@ -146,6 +172,7 @@ table.nw3 td:nth-child(-n+3){white-space:nowrap}
     <div class="actions noprint"><button class="btn" type="button" id="print">印刷・PDF保存</button></div>
     <p class="note noprint">「印刷・PDF保存」から、プリンターの選択で「PDFに保存」を選ぶとPDFになります。</p>
   </section>
+  <p class="note noprint" style="margin:24px 0 8px">これは動作確認用のデモです。実際の納品では、ご要望に合わせて項目や見た目を調整します。</p>
 </div>
 <footer class="foot"><div class="wrap">© しいな</div></footer>
 
@@ -158,40 +185,45 @@ table.nw3 td:nth-child(-n+3){white-space:nowrap}
   var pad=function(n){return String(n).padStart(2,'0');};
   var d=new Date(), today=d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
   var later=new Date(d.getTime()+30*864e5), laterStr=later.getFullYear()+'-'+pad(later.getMonth()+1)+'-'+pad(later.getDate());
-  var st={kind:'見積書',to:'',subject:'',issued:today,due:laterStr,from:'しいな',no:'',memo:'',items:[{name:'',q:1,p:0,t:10}]};
-  try{var s=JSON.parse(localStorage.getItem(KEY)); if(s&&s.items)st=s;}catch(e){}
+  var st={kind:'見積書',honor:'御中',reg:'',to:'',subject:'',issued:today,due:laterStr,from:'しいな',no:'',memo:'',items:[{name:'',q:1,p:0,t:10}]};
+  try{var s=JSON.parse(localStorage.getItem(KEY)); if(s&&s.items){st=s;st.honor=st.honor||'御中';st.reg=st.reg||'';}}catch(e){}
   if(!st.no)st.no=d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate())+'-01';
-  var F=['to','subject','issued','due','from','no','memo'];
+  var F=['to','honor','subject','issued','due','from','no','reg','memo'];
+  function q2(n){return Math.round(n*100)/100;}
+  function amt(it){return Math.round((+it.q||0)*(+it.p||0));}
   function save(){try{localStorage.setItem(KEY,JSON.stringify(st));}catch(e){}}
   function jdate(s){if(!s)return '';var p=s.split('-');return p[0]+'年'+(+p[1])+'月'+(+p[2])+'日';}
   function rowsHtml(){
     return st.items.map(function(it,i){
       return '<tr><td><input type="text" data-i="'+i+'" data-k="name" value="'+esc(it.name)+'" maxlength="40" placeholder="品目名" aria-label="品目"></td>'+
-      '<td><input class="q" type="number" min="0" step="1" inputmode="numeric" data-i="'+i+'" data-k="q" value="'+it.q+'" aria-label="数量"></td>'+
-      '<td><input class="p" type="number" min="0" step="1" inputmode="numeric" data-i="'+i+'" data-k="p" value="'+it.p+'" aria-label="単価"></td>'+
-      '<td><select data-i="'+i+'" data-k="t" aria-label="税率"><option value="10"'+(it.t==10?' selected':'')+'>10%</option><option value="8"'+(it.t==8?' selected':'')+'>8%</option><option value="0"'+(it.t==0?' selected':'')+'>対象外</option></select></td>'+
-      '<td class="num" id="amt'+i+'">'+yen(it.q*it.p)+'</td><td><button class="del" type="button" data-del="'+i+'">削除</button></td></tr>';
+      '<td data-l="数量"><input class="q" type="number" min="0" step="0.5" inputmode="decimal" data-i="'+i+'" data-k="q" value="'+it.q+'" aria-label="数量"></td>'+
+      '<td data-l="単価（税抜）"><input class="p" type="number" min="0" step="1" inputmode="numeric" data-i="'+i+'" data-k="p" value="'+it.p+'" aria-label="単価"></td>'+
+      '<td data-l="税率"><select data-i="'+i+'" data-k="t" aria-label="税率"><option value="10"'+(it.t==10?' selected':'')+'>10%</option><option value="8"'+(it.t==8?' selected':'')+'>8%</option><option value="0"'+(it.t==0?' selected':'')+'>対象外</option></select></td>'+
+      '<td class="num" id="amt'+i+'">'+yen(amt(it))+'</td><td><button class="del" type="button" data-del="'+i+'">削除</button></td></tr>';
     }).join('');
   }
   function calc(){
     var by={},sub=0;
-    st.items.forEach(function(it){var a=(+it.q||0)*(+it.p||0);sub+=a;by[it.t]=(by[it.t]||0)+a;});
+    st.items.forEach(function(it){var a=amt(it);sub+=a;by[it.t]=(by[it.t]||0)+a;});
     var tax10=Math.floor((by[10]||0)*0.1), tax8=Math.floor((by[8]||0)*0.08);
     return {sub:sub,by:by,tax10:tax10,tax8:tax8,total:sub+tax10+tax8};
   }
   function renderDoc(){
-    var c=calc(), inv=st.kind==='請求書';
+    var c=calc(), inv=st.kind==='請求書', w=[];
+    if(st.issued&&st.due&&st.due<st.issued)w.push((inv?'お支払期限':'有効期限')+'が発行日より前になっています。');
+    if(st.reg&&!/^T\d{13}$/.test(st.reg))w.push('登録番号は「T＋13桁の数字」の形式です（例：T1234567890123）。');
+    $('warn').textContent=w.join(' ');
     $('dueLabel').textContent=inv?'お支払期限':'有効期限';
     var lines=st.items.filter(function(it){return it.name||it.p;}).map(function(it){
-      return '<tr><td>'+esc(it.name||'（品目未入力）')+(it.t==8?' ※':'')+'</td><td class="num">'+(+it.q||0)+'</td><td class="num">'+yen(+it.p||0)+'</td><td class="num">'+yen((+it.q||0)*(+it.p||0))+'</td></tr>';
+      return '<tr><td>'+esc(it.name||'（品目未入力）')+(it.t==8?' ※':'')+'</td><td class="num">'+(+it.q||0)+'</td><td class="num">'+yen(+it.p||0)+'</td><td class="num">'+yen(amt(it))+'</td></tr>';
     }).join('')||'<tr><td colspan="4" class="note">明細を入力するとここに表示されます</td></tr>';
     var taxRows='';
     if(c.by[10])taxRows+='<tr><td>消費税（10%対象 '+yen(c.by[10])+'）</td><td class="num">'+yen(c.tax10)+'</td></tr>';
     if(c.by[8])taxRows+='<tr><td>消費税（8%対象 '+yen(c.by[8])+'）</td><td class="num">'+yen(c.tax8)+'</td></tr>';
     if(c.by[0])taxRows+='<tr><td>非課税・対象外</td><td class="num">'+yen(c.by[0])+'</td></tr>';
     $('doc').innerHTML='<h3>'+st.kind+'</h3>'+
-      '<div class="meta"><div style="flex:1;min-width:200px"><p class="to">'+esc(st.to||'（宛先）')+' 御中</p><p style="margin:0">件名：'+esc(st.subject||'—')+'</p><p style="margin:0">'+(inv?'下記のとおりご請求申し上げます。':'下記のとおりお見積り申し上げます。')+'</p></div>'+
-      '<div style="text-align:right"><p style="margin:0">No. '+esc(st.no)+'</p><p style="margin:0">発行日：'+jdate(st.issued)+'</p><p style="margin:0">'+(inv?'お支払期限：':'有効期限：')+jdate(st.due)+'</p><p style="margin:6px 0 0;font-weight:700">'+esc(st.from)+'</p></div></div>'+
+      '<div class="meta"><div style="flex:1;min-width:200px"><p class="to">'+esc(st.to||'（宛先）')+' '+esc(st.honor||'御中')+'</p><p style="margin:0">件名：'+esc(st.subject||'—')+'</p><p style="margin:0">'+(inv?'下記のとおりご請求申し上げます。':'下記のとおりお見積り申し上げます。')+'</p></div>'+
+      '<div class="issuer"><p style="margin:0">No. '+esc(st.no)+'</p><p style="margin:0">発行日：'+jdate(st.issued)+'</p><p style="margin:0">'+(inv?'お支払期限：':'有効期限：')+jdate(st.due)+'</p><p style="margin:6px 0 0;font-weight:700">'+esc(st.from)+'</p>'+(st.reg?'<p style="margin:0;font-size:13px">登録番号：'+esc(st.reg)+'</p>':'')+'</div></div>'+
       '<div class="total"><span>'+(inv?'ご請求金額（税込）':'お見積金額（税込）')+'</span><b>'+yen(c.total)+'</b></div>'+
       '<div class="scroll"><table><thead><tr><th>品目</th><th class="num">数量</th><th class="num">単価</th><th class="num">金額</th></tr></thead><tbody>'+lines+'</tbody></table></div>'+
       '<table class="sum" style="max-width:360px;margin-left:auto;margin-top:10px"><tr><td>小計（税抜）</td><td class="num">'+yen(c.sub)+'</td></tr>'+taxRows+'<tr><td><b>合計（税込）</b></td><td class="num"><b>'+yen(c.total)+'</b></td></tr></table>'+
@@ -199,11 +231,11 @@ table.nw3 td:nth-child(-n+3){white-space:nowrap}
       (st.memo?'<div class="memo">'+esc(st.memo)+'</div>':'');
   }
   function renderAll(){ $('items').tBodies[0].innerHTML=rowsHtml(); F.forEach(function(k){$(k).value=st[k]||'';}); document.querySelectorAll('.seg button').forEach(function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-kind')===st.kind));}); renderDoc(); }
-  F.forEach(function(k){$(k).addEventListener('input',function(){st[k]=$(k).value;save();renderDoc();});});
+  F.forEach(function(k){['input','change'].forEach(function(ev){$(k).addEventListener(ev,function(){st[k]=k==='reg'?$(k).value.trim().toUpperCase().replace(/[Ｔｔ]/g,'T').replace(/[０-９]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-65248);}):$(k).value;save();renderDoc();});});});
   $('items').addEventListener('input',function(e){
     var i=e.target.getAttribute('data-i'),k=e.target.getAttribute('data-k'); if(i==null)return;
-    var v=e.target.value; st.items[i][k]=(k==='name')?v:Math.max(0,parseInt(v,10)||0);
-    $('amt'+i).textContent=yen((+st.items[i].q||0)*(+st.items[i].p||0)); save(); renderDoc();
+    var v=e.target.value; st.items[i][k]=(k==='name')?v:(k==='q'?Math.max(0,q2(parseFloat(v)||0)):Math.max(0,parseInt(v,10)||0));
+    $('amt'+i).textContent=yen(amt(st.items[i])); save(); renderDoc();
   });
   $('items').addEventListener('change',function(e){ if(e.target.tagName==='SELECT'){ st.items[e.target.getAttribute('data-i')].t=+e.target.value; save(); renderDoc(); } });
   $('items').addEventListener('click',function(e){ var i=e.target.getAttribute('data-del'); if(i==null)return; st.items.splice(+i,1); if(!st.items.length)st.items.push({name:'',q:1,p:0,t:10}); save(); renderAll(); });
@@ -220,6 +252,5 @@ table.nw3 td:nth-child(-n+3){white-space:nowrap}
 })();
 </script>
 
-<div class="wrap"><p class="note" style="margin:24px 0 32px">これは動作確認用のデモです。実際の納品では、ご要望に合わせて項目や見た目を調整します。</p></div>
 </body>
 </html>

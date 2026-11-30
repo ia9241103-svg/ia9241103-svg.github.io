@@ -86,6 +86,7 @@ table.nw3 td:nth-child(-n+3){white-space:nowrap}
 .stats.four{grid-template-columns:repeat(4,1fr)}
 @media (max-width:420px){.stats.four{grid-template-columns:repeat(2,1fr)}}
 textarea#src{font-family:inherit;font-size:15px;min-height:220px;line-height:1.8}
+@media (max-width:600px){textarea#src{font-size:16px}}
 .bar{height:10px;background:var(--line);border-radius:99px;overflow:hidden;margin:6px 0 2px}
 .bar i{display:block;height:100%;background:var(--accent);border-radius:99px;transition:width .2s}
 .bar.over i{background:#b5524a}
@@ -98,6 +99,9 @@ textarea#src{font-family:inherit;font-size:15px;min-height:220px;line-height:1.8
 .outline li{padding:6px 0;border-bottom:1px dashed var(--line);display:flex;justify-content:space-between;gap:10px}
 .outline li.h3{padding-left:18px;color:var(--sub)}
 .outline span{white-space:nowrap;font-size:13px;color:var(--sub)}
+.issue[data-f]{cursor:pointer}
+.issue[data-f]:hover,.issue[data-f]:focus{background:#fafbf9;outline:none}
+.issue .go{font-size:12px;color:var(--accent);white-space:nowrap;margin-left:4px}
 
 </style>
 </head>
@@ -149,6 +153,7 @@ textarea#src{font-family:inherit;font-size:15px;min-height:220px;line-height:1.8
     <h2>気になる点 <span class="note" id="issueN"></span></h2>
     <div id="issues"></div>
   </section>
+  <p class="note" style="margin:24px 0 8px">これは動作確認用のデモです。実際の納品では、ご要望に合わせて項目や見た目を調整します。</p>
 </div>
 <footer class="foot"><div class="wrap">© しいな</div></footer>
 
@@ -157,7 +162,19 @@ textarea#src{font-family:inherit;font-size:15px;min-height:220px;line-height:1.8
   var $=function(id){return document.getElementById(id);};
   function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
   var KEY='shiina-writing-check-demo';
-  var YURE=[['出来る','できる'],['下さい','ください'],['頂く','いただく'],['致します','いたします'],['事が','ことが'],['時は','ときは'],['様々','さまざま'],['沢山','たくさん'],['全て','すべて'],['予め','あらかじめ'],['又は','または'],['更に','さらに'],['易い','やすい'],['分かる','わかる']];
+  // [漢字表記, ひらがな表記]
+  var YURE=[['出来','でき'],['下さい','ください'],['頂','いただ'],['致し','いたし'],['事が','ことが'],['事を','ことを'],['時は','ときは'],['様々','さまざま'],['沢山','たくさん'],['全て','すべて'],['予め','あらかじめ'],['又は','または'],['更に','さらに'],['易い','やすい'],['分かる','わかる'],['分かり','わかり'],['殆ど','ほとんど'],['是非','ぜひ']];
+  function yureRe(w){
+    // 直前が漢字だと別の語になるもの（仕事が・同時は・容易い・一致し・変更に・自分か 等）だけ除外する
+    var k=/^(事が|事を|時は|易い|致し|更に|分か)/.test(w);
+    var tail=(w==='出来'||w==='でき')?'(?=[るたなまずれてそ])':(w==='頂'||w==='いただ')?'(?=[くきけい])':'';
+    return new RegExp((k?'(^|[^一-龠々〆ヶ])':'()')+w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+tail,'g');
+  }
+  YURE.forEach(function(p){p.push(yureRe(p[0]),yureRe(p[1]));});
+  var DISP={'出来':'出来る','でき':'できる','頂':'頂く','いただ':'いただく','致し':'致します','いたし':'いたします','分かり':'分かりやすい','わかり':'わかりやすい'};
+  function disp(w){return DISP[w]||w;}
+  function cnt(text,re){re.lastIndex=0;return (text.match(re)||[]).length;}
+  function firstPos(text,re){re.lastIndex=0;var m=re.exec(text);return m?{i:m.index+m[1].length,s:m[0].slice(m[1].length)}:null;}
   var HEAD=/^(#{2,3})\s*(.+)$|^[■◆●]\s*(.+)$|^【(.+)】\s*$/;
   function count(s){return s.replace(/[\s　]/g,'').length;}
   function sentences(text){
@@ -166,10 +183,10 @@ textarea#src{font-family:inherit;font-size:15px;min-height:220px;line-height:1.8
   }
   function bodyText(text){return text.split('\n').map(function(l){var m=l.trim().match(HEAD);return m?(m[2]||m[3]||m[4]):l;}).join('\n');}
   function render(){
-    var text=$('src').value, target=parseInt($('target').value,10)||0, maxlen=parseInt($('maxlen').value,10)||80;
-    try{localStorage.setItem(KEY,text);}catch(e){}
+    var text=$('src').value, target=Math.max(0,parseInt($('target').value,10)||0), maxlen=Math.max(10,parseInt($('maxlen').value,10)||80);
+    try{localStorage.setItem(KEY,text);localStorage.setItem(KEY+'-opt',JSON.stringify({t:$('target').value,m:$('maxlen').value}));}catch(e){}
     var chars=count(bodyText(text)), ss=sentences(text);
-    $('sChars').textContent=chars.toLocaleString(); $('sRaw').textContent=text.length.toLocaleString();
+    $('sChars').textContent=chars.toLocaleString(); $('sRaw').textContent=Array.from(text).length.toLocaleString();
     $('sSent').textContent=ss.length; $('sAvg').textContent=ss.length?Math.round(ss.reduce(function(a,s){return a+count(s);},0)/ss.length):0;
     var pct=target?Math.min(100,chars/target*100):0;
     $('barIn').style.width=pct+'%'; $('bar').className='bar'+(target&&chars>target*1.1?' over':'');
@@ -181,15 +198,21 @@ textarea#src{font-family:inherit;font-size:15px;min-height:220px;line-height:1.8
     $('outline').innerHTML=text.trim()?secs.map(function(s){return '<li class="h'+s.lv+'"><b style="font-weight:'+(s.lv===2?700:400)+'">'+esc(s.t)+'</b><span>'+s.c.toLocaleString()+' 文字</span></li>';}).join(''):'<li class="note">原稿を入れると見出しごとの文字数が出ます</li>';
     // issues
     var out=[];
-    ss.forEach(function(s){ if(count(s)>maxlen)out.push('<div class="issue"><span class="k long">長い文</span>'+count(s)+'文字：<q>'+esc(s.length>60?s.slice(0,60)+'…':s)+'</q></div>'); });
+    var GO='<span class="go">→ 原稿で選択</span>';
+    function at(f){return ' data-f="'+esc(f)+'" tabindex="0" role="button"';}
+    ss.forEach(function(s){ if(count(s)>maxlen)out.push('<div class="issue"'+at(s)+'><span class="k long">長い文</span>'+count(s)+'文字：<q>'+esc(s.length>60?s.slice(0,60)+'…':s)+'</q>'+GO+'</div>'); });
     YURE.forEach(function(p){
-      var a=text.split(p[0]).length-1, b=text.split(p[1]).length-1;
-      if(a&&b)out.push('<div class="issue"><span class="k">表記ゆれ</span><q>'+esc(p[0])+'</q>（'+a+'回）と<q>'+esc(p[1])+'</q>（'+b+'回）が混在しています</div>');
+      var a=cnt(text,p[2]), b=cnt(text,p[3]);
+      if(a&&b){
+        // 少ない方を直す候補として選択させる
+        var minor=a<=b?p[2]:p[3], fp=firstPos(text,minor);
+        out.push('<div class="issue"'+(fp?' data-i="'+fp.i+'" data-l="'+fp.s.length+'" tabindex="0" role="button"':'')+'><span class="k">表記ゆれ</span><q>'+esc(disp(p[0]))+'</q>（'+a+'回）と<q>'+esc(disp(p[1]))+'</q>（'+b+'回）が混在しています'+(fp?GO:'')+'</div>');
+      }
     });
     var run=1;
     for(var i=1;i<ss.length;i++){
       var e1=(ss[i].match(/(.{2})[。！？!?]?$/)||[])[1], e0=(ss[i-1].match(/(.{2})[。！？!?]?$/)||[])[1];
-      if(e1&&e1===e0){run++; if(run===3)out.push('<div class="issue"><span class="k end">文末の連続</span>「〜'+esc(e1)+'」で終わる文が3回以上続いています：<q>'+esc(ss[i].length>40?ss[i].slice(0,40)+'…':ss[i])+'</q></div>');} else run=1;
+      if(e1&&e1===e0){run++; if(run===3)out.push('<div class="issue"'+at(ss[i])+'><span class="k end">文末の連続</span>「〜'+esc(e1)+'」で終わる文が3回以上続いています：<q>'+esc(ss[i].length>40?ss[i].slice(0,40)+'…':ss[i])+'</q>'+GO+'</div>');} else run=1;
     }
     $('issues').innerHTML=out.join('')||'<p class="note">'+(text.trim()?'気になる点は見つかりませんでした。':'原稿を入れるとチェック結果が出ます。')+'</p>';
     $('issueN').textContent=out.length?'（'+out.length+'件）':'';
@@ -197,19 +220,32 @@ textarea#src{font-family:inherit;font-size:15px;min-height:220px;line-height:1.8
   ['src','target','maxlen'].forEach(function(id){$(id).addEventListener('input',render);});
   $('sample').addEventListener('click',function(){
     $('src').value=['冬の休日は、少し早起きして近所のカフェでモーニングを楽しむのがおすすめです。','','## 朝のカフェが心地よい理由','朝のカフェは人が少なく、静かな時間を過ごす事ができます。窓ぎわの席に座ると、やわらかい日差しが入ってきて、温かい飲み物を飲みながらぼんやりしているだけで気持ちが整っていくのを感じることができるので、平日の疲れをリセットしたい人にはとてもおすすめできる過ごし方だと思います。','','## 楽しみ方のコツ','読みたかった本を1冊持っていくのがおすすめです。','スマートフォンは鞄にしまっておくのがおすすめです。','季節限定のメニューを選ぶのもおすすめです。','','### 予算の目安','ドリンクとトーストのセットで、600〜900円ほどが目安です。予算に合わせて色々なお店を試せるのが魅力です。お気に入りのお店が見つかったら、通ってみて下さい。','','## まとめ','いつもより少し早く起きるだけで、休日の満足度は大きく変わります。今度の週末は、ぜひ試してみてください。'].join('\n');
-    render();
+    $('target').value=500; render();
   });
   $('copy').addEventListener('click',function(){
     var t=bodyText($('src').value);
     if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){$('msg').textContent='見出し記号を外した本文をコピーしました。';},function(){$('msg').textContent='コピーできませんでした。';});}
     else $('msg').textContent='このブラウザではコピーに対応していません。';
   });
-  $('clear').addEventListener('click',function(){ $('src').value=''; $('msg').textContent=''; render(); });
-  try{$('src').value=localStorage.getItem(KEY)||'';}catch(e){}
+  function jump(el){
+    var src=$('src'), text=src.value, i, l;
+    if(el.hasAttribute('data-i')){i=+el.getAttribute('data-i');l=+el.getAttribute('data-l');}
+    else{var f=el.getAttribute('data-f');i=text.indexOf(f);l=f.length;}
+    if(i<0)return;
+    src.focus({preventScroll:true}); src.setSelectionRange(i,i+l);
+    // 選択位置までテキストエリア内をスクロール
+    var lh=parseFloat(getComputedStyle(src).lineHeight)||27, cols=Math.max(1,Math.floor(src.clientWidth/15));
+    var before=text.slice(0,i).split('\n').reduce(function(a,ln){return a+Math.max(1,Math.ceil(Array.from(ln).length/cols));},0)-1;
+    src.scrollTop=Math.max(0,before*lh-lh);
+    src.scrollIntoView({block:'center',behavior:'smooth'});
+  }
+  $('issues').addEventListener('click',function(e){var el=e.target.closest('.issue[data-f],.issue[data-i]'); if(el)jump(el);});
+  $('issues').addEventListener('keydown',function(e){if(e.key!=='Enter'&&e.key!==' ')return;var el=e.target.closest('.issue[data-f],.issue[data-i]'); if(el){e.preventDefault();jump(el);}});
+  $('clear').addEventListener('click',function(){ if($('src').value.trim()&&!confirm('原稿を消しますか？'))return; $('src').value=''; $('msg').textContent=''; render(); });
+  try{$('src').value=localStorage.getItem(KEY)||''; var o=JSON.parse(localStorage.getItem(KEY+'-opt')||'null'); if(o){if(o.t!=null&&o.t!=='')$('target').value=o.t; if(o.m!=null&&o.m!=='')$('maxlen').value=o.m;}}catch(e){}
   render();
 })();
 </script>
 
-<div class="wrap"><p class="note" style="margin:24px 0 32px">これは動作確認用のデモです。実際の納品では、ご要望に合わせて項目や見た目を調整します。</p></div>
 </body>
 </html>

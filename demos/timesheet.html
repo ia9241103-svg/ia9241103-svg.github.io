@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>勤怠・給与かんたん計算（デモ）｜しいな</title>
+<style>
+:root{
+  --ink:#24323a;--sub:#5c6b73;--line:#e3e8ea;--bg:#f7f8f6;--card:#fff;
+  --accent:#2f7d6d;--accent-soft:#e6f2ef;--radius:14px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:"Hiragino Sans","Noto Sans JP","Yu Gothic",sans-serif;color:var(--ink);background:var(--bg);line-height:1.8;font-size:16px;overflow-wrap:anywhere}
+a{color:var(--accent)}
+.wrap{max-width:880px;margin:0 auto;padding:0 18px}
+.top{background:#fff;border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px}
+.brand{font-weight:700;font-size:18px;color:var(--ink);text-decoration:none;letter-spacing:.1em}
+.top nav{display:flex;gap:12px;flex-wrap:wrap;justify-content:flex-end}
+.top nav a{font-size:13px;color:var(--sub);text-decoration:none}
+.top nav a[aria-current]{color:var(--accent);font-weight:700}
+.hero{padding:40px 0 22px}
+.tag{display:inline-block;font-size:12px;font-weight:700;color:var(--accent);background:var(--accent-soft);padding:3px 10px;border-radius:99px;letter-spacing:.05em}
+h1{font-size:clamp(24px,6.4vw,34px);line-height:1.4;margin:12px 0 10px}
+.lead{color:var(--sub);margin:0}
+section{padding:22px 0}
+h2{font-size:20px;margin:0 0 14px;padding-left:12px;border-left:4px solid var(--accent);line-height:1.4}
+h3{font-size:16px;margin:0 0 6px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+.card p{margin:0;color:var(--sub);font-size:14px}
+a.card{display:block;text-decoration:none;color:inherit;transition:border-color .15s}
+a.card:hover{border-color:var(--accent)}
+.more{display:inline-block;margin-top:10px;font-size:13px;font-weight:700;color:var(--accent)}
+ul.check{list-style:none;padding:0;margin:0}
+ul.check li{position:relative;padding:8px 0 8px 26px;border-bottom:1px dashed var(--line)}
+ul.check li::before{content:"";position:absolute;left:4px;top:17px;width:10px;height:6px;border-left:2px solid var(--accent);border-bottom:2px solid var(--accent);transform:rotate(-45deg)}
+ol.flow{list-style:none;counter-reset:f;padding:0;margin:0;display:grid;gap:10px}
+ol.flow li{counter-increment:f;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:12px 14px 12px 54px;position:relative}
+ol.flow li::before{content:counter(f);position:absolute;left:14px;top:12px;width:28px;height:28px;border-radius:50%;background:var(--accent);color:#fff;font-weight:700;display:grid;place-items:center;font-size:14px}
+ol.flow b{display:block}
+ol.flow span{color:var(--sub);font-size:14px}
+.btn{display:inline-block;background:var(--accent);color:#fff;text-decoration:none;font-weight:700;padding:12px 22px;border-radius:99px;border:0;font-size:15px;cursor:pointer}
+.btn.ghost{background:#fff;color:var(--accent);border:2px solid var(--accent)}
+.btn.small{padding:8px 16px;font-size:14px}
+.note{font-size:13px;color:var(--sub)}
+.sample{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin:10px 0}
+.sample p{margin:4px 0}
+.telop{color:var(--sub);font-size:13px;margin:-2px 0 8px!important}
+.cta{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:22px;text-align:center}
+.cta p{margin:0 0 6px}
+.foot{padding:28px 0 40px;text-align:center;color:var(--sub);font-size:13px}
+.foot a{color:var(--sub)}
+/* demo tools */
+.tool{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:16px}
+input,select,textarea,button{font:inherit}
+input[type=text],input[type=number],input[type=date],select,textarea{width:100%;padding:10px;border:1px solid #cfd8db;border-radius:10px;background:#fff;color:var(--ink);min-width:0}
+textarea{min-height:150px;font-family:ui-monospace,Menlo,monospace;font-size:13px}
+label{font-size:13px;color:var(--sub);display:block}
+.row{display:grid;gap:10px;grid-template-columns:1fr 1fr}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}
+.stat{background:var(--accent-soft);border-radius:10px;padding:10px;text-align:center}
+.stat b{display:block;font-size:18px}
+.stat span{font-size:12px;color:var(--sub)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:var(--accent-soft);white-space:nowrap}
+td.num,th.num{text-align:right;white-space:nowrap}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.del{background:none;border:0;color:#b5524a;cursor:pointer;font-size:13px;white-space:nowrap;padding:0}
+td.nw{white-space:nowrap}
+.err{color:#b5524a;font-size:14px}
+@media (max-width:420px){
+  .wrap{padding:0 14px}
+  .row{grid-template-columns:1fr}
+  .hero{padding:30px 0 18px}
+  .top nav{gap:8px}
+  .top nav a{font-size:12px}
+  .stat b{font-size:16px}
+}
+table.nw3 td:nth-child(-n+3){white-space:nowrap}
+
+.set{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.ts td{padding:5px 4px;vertical-align:middle}
+input[type=time]{padding:10px;border:1px solid #cfd8db;border-radius:10px;background:#fff;color:var(--ink);min-width:0;font:inherit}
+.ts input{padding:7px 6px;font-size:15px}
+.ts input[type=time]{width:112px}
+.ts input.brk{width:70px}
+.ts tr.we td{background:#fafbf9}
+.ts tr.we td.dt{color:#b5524a}
+.ts tr.sat td.dt{color:#3b6ea8}
+.ts tr.bad td{background:#fffafa}
+.ts td.dt{white-space:nowrap;font-weight:700;font-size:14px}
+.ts td.h{white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums}
+.ts td.h small{display:block;color:var(--sub);font-size:11px;font-weight:400}
+.ts .x{background:none;border:0;color:var(--sub);cursor:pointer;font-size:13px;padding:4px}
+.ts .msg{display:block;color:#b5524a;font-size:12px;font-weight:400;white-space:normal;max-width:16em;margin-left:auto;text-align:right}
+.pay{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:16px}
+.pay table td{padding:6px 8px}
+.pay tr.tot td{font-weight:700;font-size:17px;border-top:2px solid var(--ink);border-bottom:0}
+.stats.four{grid-template-columns:repeat(4,1fr)}
+@media (max-width:420px){.stats.four{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:600px){
+  .ts thead{display:none}
+  .ts,.ts tbody{display:block}
+  .ts tr{display:grid;grid-template-columns:auto 1fr 1fr;gap:4px 8px;padding:8px 0;border-bottom:1px solid var(--line);align-items:center}
+  .ts td{border:0;padding:0;background:transparent!important}
+  .ts td.dt{grid-column:1/2}
+  .ts td.h{grid-column:2/4;grid-row:1;text-align:right;white-space:normal}
+  .ts td.in{grid-column:1/2}.ts td.out{grid-column:2/3}.ts td.br{grid-column:3/4}
+  .ts td.in,.ts td.out,.ts td.br{font-size:11px;color:var(--sub)}
+  .ts td.in::before{content:"出勤"}.ts td.out::before{content:"退勤"}.ts td.br::before{content:"休憩（分）"}
+  .ts input[type=time],.ts input.brk{width:100%;display:block}
+  .ts td.xx{display:none}
+}
+@media print{
+  body{background:#fff}
+  .top,.hero,.noprint,.foot{display:none!important}
+  section{padding:6px 0}
+  .ts input{border:0;padding:0;background:none}
+  .ts tr{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><span class="brand">しいな</span></div></header>
+
+<div class="wrap">
+  <div class="hero">
+    <span class="tag">デモ</span>
+    <h1>勤怠・給与かんたん計算</h1>
+    <p class="lead">出勤・退勤・休憩を入れると、日ごとの労働時間と、月の合計・残業・深夜の時間、給与の目安を自動で計算します。日をまたぐ夜勤にも対応しています。データはこの端末のブラウザ内にだけ保存されます。</p>
+  </div>
+
+  <section class="noprint">
+    <div class="tool">
+      <div class="set">
+        <div><label for="month">対象の月</label><input type="text" id="month" inputmode="numeric" placeholder="2026-12" maxlength="7"></div>
+        <div><label for="wage">時給（円）</label><input type="number" id="wage" min="0" step="10" inputmode="numeric"></div>
+        <div><label for="daily">1日の所定時間（時間）</label><input type="number" id="daily" min="1" max="12" step="0.5" inputmode="decimal"></div>
+        <div><label for="trans">交通費（1日・円）</label><input type="number" id="trans" min="0" step="10" inputmode="numeric"></div>
+      </div>
+      <p class="note" style="margin:8px 0 0">残業（1日の所定時間を超えた分）と深夜（22時〜翌5時）はそれぞれ25%増しで計算します。</p>
+      <div class="actions">
+        <button class="btn ghost small" type="button" id="sample">例を入れる</button>
+        <button class="btn ghost small" type="button" id="fillWeek">平日を 9:00〜18:00（休憩60分）で埋める</button>
+        <button class="btn ghost small" type="button" id="clear">この月を消す</button>
+      </div>
+      <p class="err" id="err" role="alert"></p>
+    </div>
+  </section>
+
+  <section>
+    <h2 id="ttl">勤務表</h2>
+    <div class="scroll"><table class="ts" id="ts"><thead><tr><th>日付</th><th>出勤</th><th>退勤</th><th>休憩（分）</th><th class="num">労働時間</th><th class="xx"></th></tr></thead><tbody></tbody></table></div>
+    <p class="note noprint">退勤が出勤より前の時刻なら、翌日の退勤（夜勤）として計算します。</p>
+  </section>
+
+  <section>
+    <h2>月の集計</h2>
+    <div class="stats four">
+      <div class="stat"><b id="sDays">0</b><span>出勤日数</span></div>
+      <div class="stat"><b id="sWork">0:00</b><span>労働時間</span></div>
+      <div class="stat"><b id="sOver">0:00</b><span>残業</span></div>
+      <div class="stat"><b id="sNight">0:00</b><span>深夜</span></div>
+    </div>
+    <div class="pay"><table id="pay"></table></div>
+    <div class="actions noprint">
+      <button class="btn" type="button" id="csv">CSVで保存</button>
+      <button class="btn ghost" type="button" id="print">印刷・PDF保存</button>
+    </div>
+    <p class="note">給与は目安です。休日出勤の割増、月60時間を超える残業、税金・社会保険料の控除は含めていません。実際の納品では、会社のルールに合わせて計算方法を調整します。</p>
+  </section>
+  <p class="note noprint" style="margin:24px 0 8px">これは動作確認用のデモです。実際の納品では、ご要望に合わせて項目や見た目を調整します。</p>
+</div>
+<footer class="foot"><div class="wrap">© しいな</div></footer>
+
+<script>
+(function(){
+  var KEY='shiina-timesheet-demo';
+  var $=function(id){return document.getElementById(id);};
+  var pad=function(n){return String(n).padStart(2,'0');};
+  var now=new Date();
+  var st={month:now.getFullYear()+'-'+pad(now.getMonth()+1),wage:1200,daily:8,trans:0,days:{}};
+  try{var s=JSON.parse(localStorage.getItem(KEY)); if(s&&s.days)st=s;}catch(e){}
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(st));}catch(e){}}
+  function hm(min){min=Math.round(min);return Math.floor(min/60)+':'+pad(min%60);}
+  function toMin(t){if(!/^\d{1,2}:\d{2}$/.test(t||''))return null;var p=t.split(':');var h=+p[0],m=+p[1];if(h>23||m>59)return null;return h*60+m;}
+  function ym(){var m=/^(\d{4})-(\d{1,2})$/.exec(st.month);if(!m)return null;var y=+m[1],mo=+m[2];if(mo<1||mo>12||y<2000||y>2100)return null;return {y:y,m:mo};}
+  function dayKey(d){var x=ym();return x.y+'-'+pad(x.m)+'-'+pad(d);}
+  // 深夜帯（22:00〜翌5:00）と重なる分数
+  function nightMin(a,b){var t=0;for(var base=-1440;base<=1440;base+=1440){t+=ov(a,b,base+22*60,base+29*60);}return t;}
+  function ov(a,b,c,d){return Math.max(0,Math.min(b,d)-Math.max(a,c));}
+  function calcDay(r){
+    if(!r||(!r.in&&!r.out))return null;
+    var a=toMin(r.in),b=toMin(r.out),brk=Math.max(0,parseInt(r.brk,10)||0);
+    if(a==null||b==null)return {err:'出勤と退勤の両方を入れてください'};
+    if(b<=a)b+=1440; // 夜勤（翌日退勤）
+    var span=b-a;
+    if(span>16*60)return {err:'勤務が16時間を超えています。時刻をご確認ください'};
+    if(brk>=span)return {err:'休憩が勤務時間より長くなっています'};
+    var work=span-brk;
+    // 休憩は深夜帯以外から先に引く想定（深夜時間は 勤務中の深夜帯 − 深夜帯にかかる休憩の超過分）
+    var night=Math.max(0,nightMin(a,b)-Math.max(0,brk-(span-nightMin(a,b))));
+    var over=Math.max(0,work-st.daily*60);
+    var warn='';
+    if(work>8*60&&brk<60)warn='8時間を超える勤務は60分以上の休憩が必要です';
+    else if(work>6*60&&brk<45)warn='6時間を超える勤務は45分以上の休憩が必要です';
+    return {work:work,night:night,over:over,warn:warn,next:b>1440};
+  }
+  function rowView(k,wd){
+    var r=st.days[k]||{}, c=calcDay(r), d=+k.slice(8);
+    var cls=(wd===0||wd===6?'we':'')+(wd===6?' sat':'')+(c&&c.err?' bad':'');
+    var h=!c?'<span class="note">—</span>':c.err?'<span class="msg">'+c.err+'</span>':hm(c.work)+(c.over||c.night||c.next||c.warn?'<small>'+[c.over?'残業 '+hm(c.over):'',c.night?'深夜 '+hm(c.night):'',c.next?'翌日退勤':''].filter(Boolean).join('・')+(c.warn?'<span class="msg">'+c.warn+'</span>':'')+'</small>':'');
+    var xb=(r.in||r.out)?'<button type="button" class="x" data-clr="'+k+'" aria-label="'+d+'日を消す">消す</button>':'';
+    return {cls:cls,h:h,x:xb};
+  }
+  function updateRow(tr){
+    var k=tr.getAttribute('data-k'), p=k.split('-'), wd=new Date(+p[0],+p[1]-1,+p[2]).getDay(), v=rowView(k,wd);
+    tr.className=v.cls; tr.querySelector('td.h').innerHTML=v.h; tr.querySelector('td.xx').innerHTML=v.x;
+  }
+  function render(){
+    var x=ym();
+    $('err').textContent=x?'':'対象の月は「2026-12」の形で入れてください。';
+    if(!x){$('ts').tBodies[0].innerHTML='';return;}
+    $('ttl').textContent='勤務表（'+x.y+'年'+x.m+'月）';
+    var n=new Date(x.y,x.m,0).getDate(), html='';
+    for(var d=1;d<=n;d++){
+      var k=dayKey(d), r=st.days[k]||{}, wd=new Date(x.y,x.m-1,d).getDay(), v=rowView(k,wd);
+      html+='<tr class="'+v.cls+'" data-k="'+k+'"><td class="dt">'+x.m+'/'+d+'（'+'日月火水木金土'[wd]+'）</td>'+
+        '<td class="in"><input type="time" data-f="in" value="'+(r.in||'')+'" aria-label="'+d+'日 出勤"></td>'+
+        '<td class="out"><input type="time" data-f="out" value="'+(r.out||'')+'" aria-label="'+d+'日 退勤"></td>'+
+        '<td class="br"><input class="brk" type="number" min="0" step="5" inputmode="numeric" data-f="brk" value="'+(r.brk!=null&&r.brk!==''?r.brk:'')+'" placeholder="0" aria-label="'+d+'日 休憩（分）"></td>'+
+        '<td class="h">'+v.h+'</td><td class="xx">'+v.x+'</td></tr>';
+    }
+    $('ts').tBodies[0].innerHTML=html;
+    summary();
+  }
+  function summary(){
+    var x=ym(); if(!x)return;
+    var n=new Date(x.y,x.m,0).getDate(), days=0, work=0, over=0, night=0, bad=0;
+    for(var d=1;d<=n;d++){var c=calcDay(st.days[dayKey(d)]); if(!c)continue; if(c.err){bad++;continue;} days++; work+=c.work; over+=c.over; night+=c.night;}
+    $('sDays').textContent=days; $('sWork').textContent=hm(work); $('sOver').textContent=hm(over); $('sNight').textContent=hm(night);
+    var w=+st.wage||0, base=Math.round(work*w/60), ovp=Math.round(over*w/60*0.25), nip=Math.round(night*w/60*0.25), tr=days*(+st.trans||0);
+    var yen=function(v){return '¥'+v.toLocaleString('ja-JP');};
+    $('pay').innerHTML='<tr><td>基本（'+hm(work)+' × 時給'+yen(w)+'）</td><td class="num">'+yen(base)+'</td></tr>'+
+      '<tr><td>残業の割増（'+hm(over)+' × 25%）</td><td class="num">'+yen(ovp)+'</td></tr>'+
+      '<tr><td>深夜の割増（'+hm(night)+' × 25%）</td><td class="num">'+yen(nip)+'</td></tr>'+
+      '<tr><td>交通費（'+days+'日 × '+yen(+st.trans||0)+'）</td><td class="num">'+yen(tr)+'</td></tr>'+
+      '<tr class="tot"><td>支給額の目安</td><td class="num">'+yen(base+ovp+nip+tr)+'</td></tr>'+
+      (bad?'<tr><td colspan="2" class="err">入力に確認が必要な日が'+bad+'日あります（集計に含めていません）。</td></tr>':'');
+  }
+  function syncSettings(){ $('month').value=st.month; $('wage').value=st.wage; $('daily').value=st.daily; $('trans').value=st.trans; }
+  $('month').addEventListener('input',function(){var v=this.value.trim().replace(/[０-９]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-0xFEE0);}).replace(/[\/年.]/,'-').replace(/月$/,'');st.month=v;save();render();});
+  [['wage',0,100000],['daily',1,12],['trans',0,10000]].forEach(function(a){$(a[0]).addEventListener('input',function(){var v=parseFloat(this.value);st[a[0]]=isNaN(v)?0:Math.min(a[2],Math.max(a[1],v));save();render();});});
+  var tb=$('ts').tBodies[0];
+  tb.addEventListener('change',function(e){
+    var f=e.target.getAttribute('data-f'); if(!f)return;
+    var k=e.target.closest('tr').getAttribute('data-k'); var r=st.days[k]||(st.days[k]={});
+    r[f]=f==='brk'?(e.target.value===''?'':Math.max(0,parseInt(e.target.value,10)||0)):e.target.value;
+    if(!r.in&&!r.out&&(r.brk===''||r.brk==null))delete st.days[k];
+    save();
+    // 入力中の欄はそのままにして、その行の結果と集計だけ更新する
+    updateRow(e.target.closest('tr')); summary();
+  });
+  tb.addEventListener('click',function(e){var k=e.target.getAttribute('data-clr'); if(!k)return; delete st.days[k]; save(); render();});
+  $('fillWeek').addEventListener('click',function(){
+    var x=ym(); if(!x)return; var n=new Date(x.y,x.m,0).getDate(), filled=0;
+    for(var d=1;d<=n;d++){var wd=new Date(x.y,x.m-1,d).getDay(), k=dayKey(d); if(wd===0||wd===6||st.days[k])continue; st.days[k]={in:'09:00',out:'18:00',brk:60}; filled++;}
+    $('err').textContent=filled?'':'平日はすでに入力済みです（入力済みの日は上書きしません）。';
+    save(); render();
+  });
+  $('sample').addEventListener('click',function(){
+    var x=ym(); if(!x){st.month=now.getFullYear()+'-'+pad(now.getMonth()+1);x=ym();}
+    var n=new Date(x.y,x.m,0).getDate(), pat=[['09:00','18:00',60],['09:00','19:30',60],['13:00','22:00',60],['17:00','23:30',30],['22:00','06:00',60]], i=0;
+    st.days={}; st.wage=1200; st.daily=8; st.trans=500;
+    for(var d=1;d<=n;d++){var wd=new Date(x.y,x.m-1,d).getDay(); if(wd===0||wd===3)continue; var p=pat[i++%pat.length]; st.days[dayKey(d)]={in:p[0],out:p[1],brk:p[2]};}
+    // 入力ミスの例（休憩不足）
+    var k=dayKey(Math.min(n,27)); st.days[k]={in:'09:00',out:'17:00',brk:15};
+    save(); syncSettings(); render();
+  });
+  $('clear').addEventListener('click',function(){
+    var x=ym(); if(!x)return; var pre=x.y+'-'+pad(x.m)+'-', ks=Object.keys(st.days).filter(function(k){return k.indexOf(pre)===0;});
+    if(!ks.length||!confirm(x.y+'年'+x.m+'月の入力をすべて消しますか？'))return;
+    ks.forEach(function(k){delete st.days[k];}); save(); render();
+  });
+  function csvCell(s){s=String(s==null?'':s);return /[",\r\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s;}
+  $('csv').addEventListener('click',function(){
+    var x=ym(); if(!x)return; var n=new Date(x.y,x.m,0).getDate();
+    var lines=[['日付','曜日','出勤','退勤','休憩（分）','労働時間','残業','深夜','メモ'].join(',')];
+    for(var d=1;d<=n;d++){var k=dayKey(d),r=st.days[k],c=calcDay(r),wd=new Date(x.y,x.m-1,d).getDay();
+      if(!c)continue;
+      lines.push([k,'日月火水木金土'[wd],r.in,r.out,r.brk||0,c.err?'':hm(c.work),c.err?'':hm(c.over),c.err?'':hm(c.night),c.err||c.warn||(c.next?'翌日退勤':'')].map(csvCell).join(','));}
+    if(lines.length===1){$('err').textContent='保存する勤務がありません。';return;}
+    var blob=new Blob(['﻿'+lines.join('\r\n')],{type:'text/csv'}); var a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='timesheet-'+x.y+pad(x.m)+'.csv'; document.body.appendChild(a); a.click(); setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},500);
+  });
+  $('print').addEventListener('click',function(){window.print();});
+  syncSettings(); render();
+})();
+</script>
+</body>
+</html>
