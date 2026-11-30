@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>hair salon lien（美容室のホームページひな型）｜しいな</title>
+<meta name="description" content="美容室向けホームページのひな型です。店名・住所・電話番号はすべて架空です。">
+<meta name="robots" content="noindex">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<style>
+:root{--bg:#fbf7f4;--ink:#3b3330;--sub:#8b7d77;--acc:#b98a7e;--onacc:#fff;--acc2:#a0705f;--line:#ecdfd8;--card:#fff;--alt:#f5ece7;--hbg:#fbf7f4;--fbg:#3b3330;--fink:#ecdfd8;--r:999px;--hf:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif}
+
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic UI","Meiryo",sans-serif;background:var(--bg);color:var(--ink);line-height:1.85;font-size:15px;-webkit-text-size-adjust:100%;overflow-wrap:anywhere}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+.hd-f{font-family:var(--hf);font-weight:600}
+.bar{background:#222;color:#fff;font-size:12px;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:7px 16px}
+.bar a{text-decoration:none}
+.badge{border:1px solid currentColor;padding:1px 8px;letter-spacing:.1em;font-size:11px;white-space:nowrap}
+header.site{position:sticky;top:0;z-index:20;background:var(--hbg);border-bottom:1px solid var(--line)}
+.site .in{max-width:1080px;margin:0 auto;padding:12px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.logo{text-decoration:none;line-height:1.3}
+.logo small{display:block;font-size:10px;letter-spacing:.2em;color:var(--sub)}
+.logo b{font-family:var(--hf);font-size:21px;letter-spacing:.08em}
+nav.pc ul{list-style:none;display:flex;gap:18px;font-size:13px;align-items:center}
+nav.pc a{text-decoration:none}
+nav.pc a.cta{background:var(--acc);color:var(--onacc);padding:8px 16px;border-radius:var(--r)}
+.mbtn{display:none;background:none;border:1px solid var(--line);border-radius:8px;padding:6px 10px;font:inherit;font-size:13px;color:var(--ink);cursor:pointer}
+.mnav{display:none;border-top:1px solid var(--line);background:var(--hbg)}
+.mnav ul{list-style:none;max-width:1080px;margin:0 auto;padding:6px 20px 12px}
+.mnav a{display:block;padding:11px 0;border-bottom:1px solid var(--line);text-decoration:none}
+.mnav.open{display:block}
+.hero{position:relative;max-width:1200px;margin:0 auto}
+.hero img{width:100%;aspect-ratio:16/8;object-fit:cover;background:var(--line)}
+.hero .cp{position:absolute;inset:auto 0 0 0;padding:40px 24px 26px;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.62));text-shadow:0 1px 8px rgba(0,0,0,.45)}
+.hero .btn{text-shadow:none}
+.hero .cp .c1{font-family:var(--hf);font-weight:600;font-size:clamp(23px,4.6vw,42px);line-height:1.4;letter-spacing:.04em}
+.hero .cp .c2{font-size:clamp(13px,2vw,16px);margin-top:6px;opacity:.95}
+.hero .cp .btns{margin-top:14px;display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-block;background:var(--acc);color:var(--onacc);text-decoration:none;font-weight:700;padding:12px 22px;border-radius:var(--r);border:0;font:inherit;font-weight:700;cursor:pointer;text-align:center}
+.btn.wh{background:#fff;color:var(--ink)}
+.btn.ol{background:transparent;border:1.5px solid currentColor;color:inherit}
+section{max-width:960px;margin:0 auto;padding:60px 20px}
+section.alt{max-width:none;background:var(--alt)}
+section.alt>.in{max-width:920px;margin:0 auto}
+h2{font-family:var(--hf);font-weight:600;font-size:24px;letter-spacing:.1em;margin-bottom:24px;line-height:1.5}
+h2 small{display:block;font-family:Georgia,"Times New Roman",serif;font-style:italic;font-size:13px;color:var(--acc2);letter-spacing:.1em;font-weight:normal}
+.lead{margin-bottom:20px}
+.grid3{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.grid2{display:grid;gap:24px;align-items:center}
+@media(min-width:760px){.grid2{grid-template-columns:1fr 1fr}}
+.grid2 img,.card img{width:100%;aspect-ratio:4/3;object-fit:cover;background:var(--line);border-radius:var(--r)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px}
+.card .no{font-family:Georgia,serif;font-size:28px;color:var(--acc2);line-height:1}
+.card h3{font-size:17px;margin:8px 0 6px;line-height:1.5}
+.card p{font-size:14px;color:var(--sub)}
+.card.ph{padding:0;overflow:hidden}.card.ph img{border-radius:0}.card.ph div{padding:14px 16px 16px}
+.price{width:100%;border-collapse:collapse}
+.price th,.price td{text-align:left;padding:13px 4px;border-bottom:1px dashed var(--line);vertical-align:top}
+.price td:last-child{text-align:right;white-space:nowrap;font-weight:700}
+.price small{display:block;color:var(--sub);font-size:12px;font-weight:normal}
+.ph-h{font-size:14px;color:var(--acc2);letter-spacing:.12em;margin:26px 0 2px;font-weight:700}
+.note{font-size:12.5px;color:var(--sub);margin-top:12px}
+ol.flow{list-style:none;counter-reset:f;display:grid;gap:12px}
+ol.flow li{counter-increment:f;position:relative;padding:16px 16px 16px 66px;background:var(--card);border:1px solid var(--line);border-radius:var(--r)}
+ol.flow li::before{content:counter(f);position:absolute;left:16px;top:16px;width:34px;height:34px;border-radius:50%;background:var(--acc);color:var(--onacc);display:grid;place-items:center;font-weight:700}
+ol.flow b{display:block}
+ol.flow span{font-size:14px;color:var(--sub)}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer;padding:15px 30px 15px 0;font-weight:700;list-style:none;position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::before{content:"Q.";color:var(--acc2);margin-right:8px;font-family:Georgia,serif}
+.faq summary::after{content:"+";position:absolute;right:4px;top:12px;font-size:20px;color:var(--acc2)}
+.faq details[open] summary::after{content:"−"}
+.faq details p{padding:0 0 16px 26px;color:var(--sub);font-size:14px}
+.info{width:100%;border-collapse:collapse}
+.info th,.info td{text-align:left;padding:12px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.info th{width:7.5em;color:var(--sub);font-weight:normal}
+.map{aspect-ratio:16/7;background:repeating-linear-gradient(45deg,var(--alt),var(--alt) 12px,var(--line) 12px,var(--line) 13px);border-radius:var(--r);display:grid;place-items:center;color:var(--sub);font-size:13px;margin-top:16px;text-align:center;padding:10px}
+.cta-box{text-align:center;background:var(--acc);color:var(--onacc);border-radius:var(--r);padding:34px 20px}
+.cta-box h2{margin-bottom:8px}
+.cta-box .tel{font-family:Georgia,serif;font-size:30px;letter-spacing:.06em;text-decoration:none;display:inline-block;margin:6px 0}
+.cta-box .btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:10px}
+form.cf{display:grid;gap:14px}
+form.cf label{font-size:13px;color:var(--sub);display:block;margin-bottom:4px}
+form.cf .req{color:#c0392b;font-size:11px;margin-left:6px}
+form.cf input,form.cf select,form.cf textarea{width:100%;font:inherit;padding:11px;border:1px solid var(--line);border-radius:8px;background:#fff;color:#222}
+form.cf textarea{min-height:120px}
+form.cf .bad{border-color:#c0392b;background:#fffafa}
+form.cf .msg{font-size:14px;min-height:1em}
+form.cf .msg.ok{color:var(--acc2);font-weight:700}
+form.cf .msg.ng{color:#c0392b}
+.two{display:grid;gap:14px}
+@media(min-width:640px){.two{grid-template-columns:1fr 1fr}}
+footer{background:var(--fbg);color:var(--fink);text-align:center;padding:32px 20px 90px;font-size:12px;line-height:2}
+footer a{color:inherit}
+.sticky{display:none}
+@media(max-width:760px){
+  nav.pc{display:none}.mbtn{display:block}
+  .hero img{aspect-ratio:4/5}
+  .hero .cp{background:linear-gradient(transparent,rgba(0,0,0,.55) 30%,rgba(0,0,0,.78));padding-top:70px}
+  .sticky{display:grid;grid-template-columns:1fr 1fr;position:fixed;left:0;right:0;bottom:0;z-index:30;box-shadow:0 -2px 10px rgba(0,0,0,.12)}
+  .sticky a{padding:13px 6px;text-align:center;text-decoration:none;font-weight:700;font-size:14px;background:var(--hbg);color:var(--ink)}
+  .sticky a+a{background:var(--acc);color:var(--onacc)}
+  section{padding:46px 18px}
+}
+@media(min-width:761px){footer{padding-bottom:32px}}
+
+.card,.grid2 img,.card img,ol.flow li,.map,form.cf input,form.cf select,form.cf textarea{border-radius:14px}.staff img{aspect-ratio:1/1}
+</style>
+</head>
+<body>
+<div class="bar"><span class="badge">ひな型（美容室）</span><a href="../">← ひな型の一覧へ</a></div>
+<header class="site"><div class="in">
+  <a class="logo" href="#top"><small>リアン ─ みどり野</small><b>hair salon lien</b></a>
+  <nav class="pc" aria-label="メインメニュー"><ul><li><a href="#concept">コンセプト</a></li><li><a href="#menu">メニュー・料金</a></li><li><a href="#staff">スタッフ</a></li><li><a href="#access">アクセス</a></li><li><a class="cta" href="#reserve">予約する</a></li></ul></nav>
+  <button class="mbtn" type="button" aria-expanded="false" aria-controls="mnav">メニュー</button>
+</div>
+<nav class="mnav" id="mnav" aria-label="メインメニュー（スマホ）"><ul><li><a href="#concept">コンセプト</a></li><li><a href="#menu">メニュー・料金</a></li><li><a href="#staff">スタッフ</a></li><li><a href="#access">アクセス</a></li><li><a href="#reserve">予約する</a></li></ul></nav>
+</header>
+<main id="top">
+<div class="hero">
+  <img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1600&h=800&q=70" alt="明るい光の入るサロン（イメージ）" width="1600" height="800" fetchpriority="high">
+  <div class="cp"><p class="c1">髪が、<br>毎朝ちょっと楽になる。</p><p class="c2">再現しやすいカットと、髪にやさしいカラー。完全予約制の小さなサロンです。</p>
+  <div class="btns"><a class="btn" href="#reserve">予約する</a><a class="btn ol" href="tel:0000000000">電話する</a></div></div>
+</div>
+<section id="concept"><h2>lienのこだわり<small>Concept</small></h2><div class="grid3"><div class="card"><p class=no>01</p><h3>おうちで再現しやすいカット</h3><p>乾かすだけでまとまる形を、骨格とくせに合わせてご提案します。</p></div><div class="card"><p class=no>02</p><h3>髪と頭皮にやさしい薬剤</h3><p>カラー・パーマは、ダメージを抑える薬剤を状態に合わせて使い分けます。</p></div><div class="card"><p class=no>03</p><h3>席は3席だけ</h3><p>お客様どうしの距離がとれる、落ち着いた空間です。お子さま連れもご相談ください。</p></div></div></section>
+<section class="alt" id="menu"><div class="in"><h2>メニュー・料金<small>Menu &amp; Price</small></h2><p class="ph-h">CUT</p><table class="price"><tr><th>カット<small>シャンプー・ブロー込み</small></th><td>¥5,500</td></tr><tr><th>前髪カット</th><td>¥1,100</td></tr><tr><th>キッズカット<small>小学生まで</small></th><td>¥3,300</td></tr></table><p class="ph-h">COLOR</p><table class="price"><tr><th>カット＋カラー</th><td>¥11,000</td></tr><tr><th>リタッチカラー<small>根元のみ</small></th><td>¥6,600</td></tr><tr><th>ハイライト</th><td>¥4,400〜</td></tr></table><p class="ph-h">PERM・TREATMENT</p><table class="price"><tr><th>カット＋デジタルパーマ</th><td>¥15,400</td></tr><tr><th>髪質改善トリートメント</th><td>¥6,600</td></tr></table><p class="note">価格はすべて税込です。髪の長さ・量により追加料金がかかる場合は、施術前にお伝えします。</p></div></section>
+<section id="gallery"><h2>サロンの様子<small>Salon</small></h2><div class="grid2"><img src="https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?auto=format&fit=crop&w=800&h=600&q=65" alt="セット面（イメージ）" width="800" height="600" loading="lazy"><img src="https://images.unsplash.com/photo-1595476108010-b4d1f102b1b1?auto=format&fit=crop&w=800&h=600&q=65" alt="シャンプー台（イメージ）" width="800" height="600" loading="lazy"></div></section>
+<section class="alt" id="staff"><div class="in"><h2>スタッフ<small>Staff</small></h2><div class="grid3"><div class="card"><p class="no">OWNER</p><h3>佐々木 ゆか（架空）</h3><p>ショートとボブが得意です。乾かすだけで決まる形をつくります。</p></div><div class="card"><p class="no">STYLIST</p><h3>森 はると（架空）</h3><p>カラー担当。肌なじみのよい色を一緒に選びます。</p></div></div><p class="note">ひな型のため、スタッフの名前・紹介文は架空です。実際の制作では写真付きでご紹介します。</p></div></section>
+<section id="reserve"><h2>ご予約<small>Reservation</small></h2><p class="lead">ご希望の日時とメニューをお送りください。確認のご連絡をもって予約確定となります。</p><form class="cf" novalidate>
+  <div class="two"><div><label for="f-name">お名前<span class="req">必須</span></label><input id="f-name" name="name" required autocomplete="name"></div>
+  <div><label for="f-tel">電話番号<span class="req">必須</span></label><input id="f-tel" name="tel" type="tel" required autocomplete="tel" inputmode="tel" placeholder="例：090-1234-5678"></div></div>
+  <div><label for="f-mail">メールアドレス<span class="req">必須</span></label><input id="f-mail" name="mail" type="email" required autocomplete="email" placeholder="例：taro@example.com"></div>
+  <div class="two"><div><label for="f-d">ご希望日<span class="req">必須</span></label><input id="f-d" type="date" required></div><div><label for="f-m">メニュー<span class="req">必須</span></label><select id="f-m" required><option value="">選択してください</option><option>カット</option><option>カット＋カラー</option><option>カット＋パーマ</option><option>その他・相談</option></select></div></div>
+  <div><label for="f-msg">ご要望・ご相談<span style="font-size:11px;margin-left:6px">任意</span></label><textarea id="f-msg" name="msg" maxlength="1000"></textarea></div>
+  <p class="msg" role="status"></p>
+  <button class="btn" type="submit">予約を申し込む</button>
+</form></section>
+<section class="alt" id="access"><div class="in"><h2>営業時間・アクセス<small>Access</small></h2><table class="info"><tr><th>営業時間</th><td>10:00〜19:00（最終受付 カット18:00／カラー17:00）</td></tr><tr><th>定休日</th><td>毎週火曜日・第3水曜日</td></tr><tr><th>住所</th><td>〒000-0000　みどり野市 若葉町3丁目1-5（架空の住所）</td></tr><tr><th>電話</th><td>000-0000-0000（架空の番号）</td></tr><tr><th>駐車場</th><td>2台（店舗前）</td></tr></table><div class="map">ここに地図（Googleマップ）が入ります</div></div></section>
+
+</main>
+<footer style="background:var(--fbg)">
+  <p>hair salon lien</p>
+  <p>このページは美容室向けホームページのひな型（制作サンプル）です。名称・住所・電話番号・料金・事例はすべて架空で、実在の店舗ではありません。写真：Unsplash（イメージ）</p>
+  <p><a href="../">ひな型の一覧へ</a></p>
+</footer>
+<div class="sticky"><a href="tel:0000000000">電話する</a><a href="#reserve">予約する</a></div>
+
+<script>
+(function(){
+  var b=document.querySelector('.mbtn'),n=document.querySelector('.mnav');
+  if(b)b.addEventListener('click',function(){var o=n.classList.toggle('open');b.setAttribute('aria-expanded',o);b.textContent=o?'閉じる':'メニュー';});
+  if(n)n.addEventListener('click',function(e){if(e.target.tagName==='A'){n.classList.remove('open');b.setAttribute('aria-expanded','false');b.textContent='メニュー';}});
+  var f=document.querySelector('form.cf');
+  if(f)f.addEventListener('submit',function(e){
+    e.preventDefault();var bad=0,first=null;
+    f.querySelectorAll('[required]').forEach(function(el){var v=el.value.trim(),ng=!v||(el.type==='email'&&!/^[^\s@]+@[^\s@]+\.[A-Za-z]{2,}$/.test(v))||(el.type==='tel'&&!/^0\d{9,10}$/.test(v.replace(/[^0-9０-９]/g,'').replace(/[０-９]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-65248);})));el.classList.toggle('bad',ng);el.setAttribute('aria-invalid',ng);if(ng){bad++;if(!first)first=el;}});
+    var m=f.querySelector('.msg');
+    if(bad){m.className='msg ng';m.textContent='未入力または形式の違う項目が'+bad+'件あります（赤枠の項目）。';first.focus();return;}
+    m.className='msg ok';m.textContent='送信ありがとうございました。（制作サンプルのため、実際には送信されません）';f.reset();
+  });
+})();
+</script>
+</body>
+</html>
