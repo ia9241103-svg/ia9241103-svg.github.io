@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>リスト整形・重複チェック（デモ）｜しいな</title>
+<style>
+:root{
+  --ink:#24323a;--sub:#5c6b73;--line:#e3e8ea;--bg:#f7f8f6;--card:#fff;
+  --accent:#2f7d6d;--accent-soft:#e6f2ef;--radius:14px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:"Hiragino Sans","Noto Sans JP","Yu Gothic",sans-serif;color:var(--ink);background:var(--bg);line-height:1.8;font-size:16px;overflow-wrap:anywhere}
+a{color:var(--accent)}
+.wrap{max-width:880px;margin:0 auto;padding:0 18px}
+.top{background:#fff;border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px}
+.brand{font-weight:700;font-size:18px;color:var(--ink);text-decoration:none;letter-spacing:.1em}
+.top nav{display:flex;gap:12px;flex-wrap:wrap;justify-content:flex-end}
+.top nav a{font-size:13px;color:var(--sub);text-decoration:none}
+.top nav a[aria-current]{color:var(--accent);font-weight:700}
+.hero{padding:40px 0 22px}
+.tag{display:inline-block;font-size:12px;font-weight:700;color:var(--accent);background:var(--accent-soft);padding:3px 10px;border-radius:99px;letter-spacing:.05em}
+h1{font-size:clamp(24px,6.4vw,34px);line-height:1.4;margin:12px 0 10px}
+.lead{color:var(--sub);margin:0}
+section{padding:22px 0}
+h2{font-size:20px;margin:0 0 14px;padding-left:12px;border-left:4px solid var(--accent);line-height:1.4}
+h3{font-size:16px;margin:0 0 6px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+.card p{margin:0;color:var(--sub);font-size:14px}
+a.card{display:block;text-decoration:none;color:inherit;transition:border-color .15s}
+a.card:hover{border-color:var(--accent)}
+.more{display:inline-block;margin-top:10px;font-size:13px;font-weight:700;color:var(--accent)}
+ul.check{list-style:none;padding:0;margin:0}
+ul.check li{position:relative;padding:8px 0 8px 26px;border-bottom:1px dashed var(--line)}
+ul.check li::before{content:"";position:absolute;left:4px;top:17px;width:10px;height:6px;border-left:2px solid var(--accent);border-bottom:2px solid var(--accent);transform:rotate(-45deg)}
+ol.flow{list-style:none;counter-reset:f;padding:0;margin:0;display:grid;gap:10px}
+ol.flow li{counter-increment:f;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:12px 14px 12px 54px;position:relative}
+ol.flow li::before{content:counter(f);position:absolute;left:14px;top:12px;width:28px;height:28px;border-radius:50%;background:var(--accent);color:#fff;font-weight:700;display:grid;place-items:center;font-size:14px}
+ol.flow b{display:block}
+ol.flow span{color:var(--sub);font-size:14px}
+.btn{display:inline-block;background:var(--accent);color:#fff;text-decoration:none;font-weight:700;padding:12px 22px;border-radius:99px;border:0;font-size:15px;cursor:pointer}
+.btn.ghost{background:#fff;color:var(--accent);border:2px solid var(--accent)}
+.btn.small{padding:8px 16px;font-size:14px}
+.note{font-size:13px;color:var(--sub)}
+.sample{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin:10px 0}
+.sample p{margin:4px 0}
+.telop{color:var(--sub);font-size:13px;margin:-2px 0 8px!important}
+.cta{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:22px;text-align:center}
+.cta p{margin:0 0 6px}
+.foot{padding:28px 0 40px;text-align:center;color:var(--sub);font-size:13px}
+.foot a{color:var(--sub)}
+/* demo tools */
+.tool{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:16px}
+input,select,textarea,button{font:inherit}
+input[type=text],input[type=number],input[type=date],select,textarea{width:100%;padding:10px;border:1px solid #cfd8db;border-radius:10px;background:#fff;color:var(--ink);min-width:0}
+textarea{min-height:150px;font-family:ui-monospace,Menlo,monospace;font-size:13px}
+label{font-size:13px;color:var(--sub);display:block}
+.row{display:grid;gap:10px;grid-template-columns:1fr 1fr}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}
+.stat{background:var(--accent-soft);border-radius:10px;padding:10px;text-align:center}
+.stat b{display:block;font-size:18px}
+.stat span{font-size:12px;color:var(--sub)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:var(--accent-soft);white-space:nowrap}
+td.num,th.num{text-align:right;white-space:nowrap}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.del{background:none;border:0;color:#b5524a;cursor:pointer;font-size:13px;white-space:nowrap;padding:0}
+td.nw{white-space:nowrap}
+.err{color:#b5524a;font-size:14px}
+@media (max-width:420px){
+  .wrap{padding:0 14px}
+  .row{grid-template-columns:1fr}
+  .hero{padding:30px 0 18px}
+  .top nav{gap:8px}
+  .top nav a{font-size:12px}
+  .stat b{font-size:16px}
+}
+table.nw3 td:nth-child(-n+3){white-space:nowrap}
+
+
+.flag{display:inline-block;font-size:11px;font-weight:700;padding:1px 8px;border-radius:99px;margin:1px 2px 1px 0;white-space:nowrap}
+.flag.dup{background:#fbeae8;color:#b5524a}
+.flag.bad{background:#fff4dc;color:#8a6200}
+.flag.fix{background:var(--accent-soft);color:var(--accent)}
+tr.isdup td{background:#fdf6f5}
+.opts{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:10px}
+.opts label{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--ink)}
+.stats.four{grid-template-columns:repeat(4,1fr)}
+@media (max-width:420px){.stats.four{grid-template-columns:repeat(2,1fr)}}
+
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><span class="brand">しいな</span></div></header>
+
+<div class="wrap">
+  <div class="hero">
+    <span class="tag">デモ</span>
+    <h1>リスト整形・重複チェック</h1>
+    <p class="lead">会社名・電話番号・メールなどのリストを貼り付けると、表記をそろえて重複と入力ミスの疑いを洗い出します。結果はExcelで開けるCSVで保存できます。データはこの端末のブラウザ内だけで処理されます。</p>
+  </div>
+
+  <section>
+    <div class="tool">
+      <label for="src">リスト（1行目は見出し。カンマ区切りまたはタブ区切り。Excelからそのまま貼り付けできます）</label>
+      <textarea id="src" spellcheck="false" placeholder="会社名,電話番号,メール,住所"></textarea>
+      <div class="opts">
+        <label><input type="checkbox" id="oZen" checked>全角英数字を半角に</label>
+        <label><input type="checkbox" id="oTel" checked>電話番号をハイフン付きにそろえる</label>
+        <label><input type="checkbox" id="oCorp" checked>（株）→株式会社 などに統一</label>
+        <label><input type="checkbox" id="oDrop">重複行を結果から除く</label>
+      </div>
+      <div class="actions">
+        <button class="btn" type="button" id="run">整形する</button>
+        <button class="btn ghost" type="button" id="sample">例を入れる</button>
+        <button class="btn ghost" type="button" id="dl" disabled>CSVで保存</button>
+      </div>
+      <p class="err" id="err" role="alert"></p>
+    </div>
+  </section>
+
+  <section>
+    <h2>結果</h2>
+    <div class="stats four">
+      <div class="stat"><b id="sAll">0</b><span>行数</span></div>
+      <div class="stat"><b id="sFix">0</b><span>表記を修正</span></div>
+      <div class="stat"><b id="sDup">0</b><span>重複の疑い</span></div>
+      <div class="stat"><b id="sBad">0</b><span>要確認</span></div>
+    </div>
+    <div class="scroll"><table id="out"><thead></thead><tbody></tbody></table></div>
+    <p class="note" id="empty">「例を入れる」→「整形する」で動きを試せます。重複は、会社名（表記をそろえた後）・電話番号・メールのいずれかが一致した行を対象にしています。</p>
+  </section>
+</div>
+<footer class="foot"><div class="wrap">© しいな</div></footer>
+
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id);};
+  function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+  var result=null;
+  function parse(text){
+    var lines=text.replace(/\r\n?/g,'\n').split('\n').filter(function(l){return l.trim()!=='';});
+    if(!lines.length)return [];
+    var tab=lines[0].indexOf('\t')>=0;
+    return lines.map(function(line){
+      if(tab)return line.split('\t');
+      var out=[],cur='',q=false;
+      for(var i=0;i<line.length;i++){
+        var c=line[i];
+        if(q){ if(c==='"'){ if(line[i+1]==='"'){cur+='"';i++;} else q=false; } else cur+=c; }
+        else if(c==='"')q=true; else if(c===','){out.push(cur);cur='';} else cur+=c;
+      }
+      out.push(cur); return out;
+    });
+  }
+  function zen2han(s){
+    return s.replace(/[Ａ-Ｚａ-ｚ０-９＠．－＿]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-0xFEE0);}).replace(/[ー―‐−]/g,function(c,i,str){return /[0-9]/.test(str[i-1]||'')?'-':c;}).replace(/　/g,' ');
+  }
+  var CORP=[[/[（(]株[)）]|㈱/g,'株式会社'],[/[（(]有[)）]|㈲/g,'有限会社'],[/[（(]同[)）]/g,'合同会社']];
+  function fmtTel(s){
+    var d=s.replace(/[^0-9]/g,'');
+    if(!d)return s;
+    if(/^0[789]0\d{8}$/.test(d))return d.slice(0,3)+'-'+d.slice(3,7)+'-'+d.slice(7);
+    if(/^0120\d{6}$/.test(d))return d.slice(0,4)+'-'+d.slice(4,7)+'-'+d.slice(7);
+    if(/^0[36]\d{8}$/.test(d))return d.slice(0,2)+'-'+d.slice(2,6)+'-'+d.slice(6);
+    if(/^0\d{9}$/.test(d))return d.slice(0,3)+'-'+d.slice(3,6)+'-'+d.slice(6);
+    return s;
+  }
+  function colKind(h){
+    if(/電話|TEL|tel|Tel|携帯/.test(h))return 'tel';
+    if(/メール|mail|Mail|MAIL/.test(h))return 'mail';
+    if(/会社|社名|店名|名称|企業|法人/.test(h))return 'corp';
+    return 'text';
+  }
+  function key(s){return s.replace(/株式会社|有限会社|合同会社|\s/g,'').toLowerCase();}
+  function run(){
+    $('err').textContent='';
+    var rows=parse($('src').value);
+    if(rows.length<2){$('err').textContent='見出し行とデータ行を1行以上入れてください。';return;}
+    var head=rows[0].map(function(h){return h.trim();}), kinds=head.map(colKind);
+    var o={zen:$('oZen').checked,tel:$('oTel').checked,corp:$('oCorp').checked,drop:$('oDrop').checked};
+    var seen={},fixN=0,dupN=0,badN=0,data=[];
+    rows.slice(1).forEach(function(r,ri){
+      var cells=[],flags=[],fixed=false,dupOf=null;
+      head.forEach(function(h,ci){
+        var v=(r[ci]||''),orig=v;
+        v=v.trim().replace(/\s+/g,' ');
+        if(o.zen)v=zen2han(v);
+        var k=kinds[ci];
+        if(k==='corp'&&o.corp)CORP.forEach(function(p){v=v.replace(p[0],p[1]);});
+        if(k==='tel'){ if(o.tel)v=fmtTel(v); var d=v.replace(/[^0-9]/g,''); if(v&&!/^0\d{9,10}$/.test(d))flags.push(['bad','電話番号の桁数']); }
+        if(k==='mail'){ v=v.toLowerCase(); if(v&&!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/.test(v))flags.push(['bad','メール形式']); }
+        if(!v&&(k==='corp'||k==='tel'))flags.push(['bad',h+'が空欄']);
+        if(v!==orig)fixed=true;
+        if(v&&(k==='corp'||k==='tel'||k==='mail')){
+          var kk=k+':'+(k==='tel'?v.replace(/[^0-9]/g,''):key(v));
+          if(seen[kk]!=null&&dupOf==null)dupOf=seen[kk]; else if(seen[kk]==null)seen[kk]=ri+2;
+        }
+        cells.push(v);
+      });
+      if(fixed){fixN++;flags.unshift(['fix','表記を修正']);}
+      if(dupOf!=null){dupN++;flags.unshift(['dup',dupOf+'行目と重複']);}
+      if(flags.some(function(f){return f[0]==='bad';}))badN++;
+      data.push({line:ri+2,cells:cells,flags:flags,dup:dupOf!=null});
+    });
+    result={head:head,data:data,drop:o.drop};
+    $('sAll').textContent=data.length; $('sFix').textContent=fixN; $('sDup').textContent=dupN; $('sBad').textContent=badN;
+    var th='<tr><th>行</th>'+head.map(function(h){return '<th>'+esc(h)+'</th>';}).join('')+'<th>チェック</th></tr>';
+    $('out').tHead.innerHTML=th;
+    $('out').tBodies[0].innerHTML=data.map(function(d){
+      return '<tr'+(d.dup?' class="isdup"':'')+'><td class="nw">'+d.line+'</td>'+d.cells.map(function(c){return '<td>'+esc(c)+'</td>';}).join('')+'<td>'+(d.flags.map(function(f){return '<span class="flag '+f[0]+'">'+esc(f[1])+'</span>';}).join('')||'<span class="note">OK</span>')+'</td></tr>';
+    }).join('');
+    $('empty').style.display='none'; $('dl').disabled=false;
+  }
+  function csvCell(s){s=String(s);return /[",\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s;}
+  $('dl').addEventListener('click',function(){
+    if(!result)return;
+    var lines=[result.head.concat(['チェック']).map(csvCell).join(',')];
+    result.data.forEach(function(d){ if(result.drop&&d.dup)return; lines.push(d.cells.concat([d.flags.map(function(f){return f[1];}).join(' / ')]).map(csvCell).join(',')); });
+    var blob=new Blob(['﻿'+lines.join('\r\n')],{type:'text/csv'});
+    var a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='list-cleaned.csv'; document.body.appendChild(a); a.click(); setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},500);
+  });
+  $('run').addEventListener('click',run);
+  $('sample').addEventListener('click',function(){
+    $('src').value=['会社名,電話番号,メール,住所','（株）さくら工務店,０３１２３４５６７８,INFO@sakura-koumuten.example,東京都練馬区','さくら工務店株式会社,03-1234-5678,info@sakura-koumuten.example,東京都練馬区','㈲みなと商店,045 222 3333,minato@shop.example,神奈川県横浜市','ひかり歯科クリニック,090123456,hikari@clinic,大阪府大阪市','  あおば不動産 ,0120-123-456,aoba@realestate.example,北海道札幌市','ことり食堂,,kotori@food.example,愛知県名古屋市'].join('\n');
+    run();
+  });
+})();
+</script>
+
+<div class="wrap"><p class="note" style="margin:24px 0 32px">これは動作確認用のデモです。実際の納品では、ご要望に合わせて項目や見た目を調整します。</p></div>
+</body>
+</html>

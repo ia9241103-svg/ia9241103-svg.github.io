@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>記事の文字数・表記チェッカー（デモ）｜しいな</title>
+<style>
+:root{
+  --ink:#24323a;--sub:#5c6b73;--line:#e3e8ea;--bg:#f7f8f6;--card:#fff;
+  --accent:#2f7d6d;--accent-soft:#e6f2ef;--radius:14px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:"Hiragino Sans","Noto Sans JP","Yu Gothic",sans-serif;color:var(--ink);background:var(--bg);line-height:1.8;font-size:16px;overflow-wrap:anywhere}
+a{color:var(--accent)}
+.wrap{max-width:880px;margin:0 auto;padding:0 18px}
+.top{background:#fff;border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px}
+.brand{font-weight:700;font-size:18px;color:var(--ink);text-decoration:none;letter-spacing:.1em}
+.top nav{display:flex;gap:12px;flex-wrap:wrap;justify-content:flex-end}
+.top nav a{font-size:13px;color:var(--sub);text-decoration:none}
+.top nav a[aria-current]{color:var(--accent);font-weight:700}
+.hero{padding:40px 0 22px}
+.tag{display:inline-block;font-size:12px;font-weight:700;color:var(--accent);background:var(--accent-soft);padding:3px 10px;border-radius:99px;letter-spacing:.05em}
+h1{font-size:clamp(24px,6.4vw,34px);line-height:1.4;margin:12px 0 10px}
+.lead{color:var(--sub);margin:0}
+section{padding:22px 0}
+h2{font-size:20px;margin:0 0 14px;padding-left:12px;border-left:4px solid var(--accent);line-height:1.4}
+h3{font-size:16px;margin:0 0 6px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+.card p{margin:0;color:var(--sub);font-size:14px}
+a.card{display:block;text-decoration:none;color:inherit;transition:border-color .15s}
+a.card:hover{border-color:var(--accent)}
+.more{display:inline-block;margin-top:10px;font-size:13px;font-weight:700;color:var(--accent)}
+ul.check{list-style:none;padding:0;margin:0}
+ul.check li{position:relative;padding:8px 0 8px 26px;border-bottom:1px dashed var(--line)}
+ul.check li::before{content:"";position:absolute;left:4px;top:17px;width:10px;height:6px;border-left:2px solid var(--accent);border-bottom:2px solid var(--accent);transform:rotate(-45deg)}
+ol.flow{list-style:none;counter-reset:f;padding:0;margin:0;display:grid;gap:10px}
+ol.flow li{counter-increment:f;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:12px 14px 12px 54px;position:relative}
+ol.flow li::before{content:counter(f);position:absolute;left:14px;top:12px;width:28px;height:28px;border-radius:50%;background:var(--accent);color:#fff;font-weight:700;display:grid;place-items:center;font-size:14px}
+ol.flow b{display:block}
+ol.flow span{color:var(--sub);font-size:14px}
+.btn{display:inline-block;background:var(--accent);color:#fff;text-decoration:none;font-weight:700;padding:12px 22px;border-radius:99px;border:0;font-size:15px;cursor:pointer}
+.btn.ghost{background:#fff;color:var(--accent);border:2px solid var(--accent)}
+.btn.small{padding:8px 16px;font-size:14px}
+.note{font-size:13px;color:var(--sub)}
+.sample{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin:10px 0}
+.sample p{margin:4px 0}
+.telop{color:var(--sub);font-size:13px;margin:-2px 0 8px!important}
+.cta{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:22px;text-align:center}
+.cta p{margin:0 0 6px}
+.foot{padding:28px 0 40px;text-align:center;color:var(--sub);font-size:13px}
+.foot a{color:var(--sub)}
+/* demo tools */
+.tool{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:16px}
+input,select,textarea,button{font:inherit}
+input[type=text],input[type=number],input[type=date],select,textarea{width:100%;padding:10px;border:1px solid #cfd8db;border-radius:10px;background:#fff;color:var(--ink);min-width:0}
+textarea{min-height:150px;font-family:ui-monospace,Menlo,monospace;font-size:13px}
+label{font-size:13px;color:var(--sub);display:block}
+.row{display:grid;gap:10px;grid-template-columns:1fr 1fr}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}
+.stat{background:var(--accent-soft);border-radius:10px;padding:10px;text-align:center}
+.stat b{display:block;font-size:18px}
+.stat span{font-size:12px;color:var(--sub)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:var(--accent-soft);white-space:nowrap}
+td.num,th.num{text-align:right;white-space:nowrap}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.del{background:none;border:0;color:#b5524a;cursor:pointer;font-size:13px;white-space:nowrap;padding:0}
+td.nw{white-space:nowrap}
+.err{color:#b5524a;font-size:14px}
+@media (max-width:420px){
+  .wrap{padding:0 14px}
+  .row{grid-template-columns:1fr}
+  .hero{padding:30px 0 18px}
+  .top nav{gap:8px}
+  .top nav a{font-size:12px}
+  .stat b{font-size:16px}
+}
+table.nw3 td:nth-child(-n+3){white-space:nowrap}
+
+
+.stats.four{grid-template-columns:repeat(4,1fr)}
+@media (max-width:420px){.stats.four{grid-template-columns:repeat(2,1fr)}}
+textarea#src{font-family:inherit;font-size:15px;min-height:220px;line-height:1.8}
+.bar{height:10px;background:var(--line);border-radius:99px;overflow:hidden;margin:6px 0 2px}
+.bar i{display:block;height:100%;background:var(--accent);border-radius:99px;transition:width .2s}
+.bar.over i{background:#b5524a}
+.issue{padding:8px 0;border-bottom:1px dashed var(--line);font-size:14px}
+.issue .k{display:inline-block;font-size:11px;font-weight:700;padding:1px 8px;border-radius:99px;margin-right:6px;background:#fff4dc;color:#8a6200;white-space:nowrap}
+.issue .k.long{background:#fbeae8;color:#b5524a}
+.issue .k.end{background:var(--accent-soft);color:var(--accent)}
+.issue q{quotes:"「" "」";color:var(--sub)}
+.outline{list-style:none;padding:0;margin:0}
+.outline li{padding:6px 0;border-bottom:1px dashed var(--line);display:flex;justify-content:space-between;gap:10px}
+.outline li.h3{padding-left:18px;color:var(--sub)}
+.outline span{white-space:nowrap;font-size:13px;color:var(--sub)}
+
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><span class="brand">しいな</span></div></header>
+
+<div class="wrap">
+  <div class="hero">
+    <span class="tag">デモ</span>
+    <h1>記事の文字数・表記チェッカー</h1>
+    <p class="lead">記事や台本の原稿を貼り付けると、文字数・見出しごとの分量・長すぎる文・表記ゆれ・同じ文末の連続をその場でチェックします。納品前の見直しに使う想定のツールです。データはこの端末のブラウザ内だけで処理されます。</p>
+  </div>
+
+  <section>
+    <div class="tool">
+      <div class="row">
+        <div><label for="target">目標文字数</label><input type="number" id="target" min="0" step="100" value="2000" inputmode="numeric"></div>
+        <div><label for="maxlen">1文の上限（文字）</label><input type="number" id="maxlen" min="20" step="5" value="80" inputmode="numeric"></div>
+      </div>
+      <div style="margin-top:10px"><label for="src">原稿（見出しは「## 見出し」「■見出し」「【見出し】」の行として認識します）</label>
+      <textarea id="src" placeholder="ここに原稿を貼り付けます"></textarea></div>
+      <div class="actions">
+        <button class="btn ghost" type="button" id="sample">例を入れる</button>
+        <button class="btn ghost" type="button" id="copy">本文だけコピー</button>
+        <button class="btn ghost" type="button" id="clear">消す</button>
+      </div>
+      <p class="note" id="msg" role="status"></p>
+    </div>
+  </section>
+
+  <section>
+    <h2>文字数</h2>
+    <div class="stats four">
+      <div class="stat"><b id="sChars">0</b><span>文字（空白・改行除く）</span></div>
+      <div class="stat"><b id="sRaw">0</b><span>文字（すべて）</span></div>
+      <div class="stat"><b id="sSent">0</b><span>文の数</span></div>
+      <div class="stat"><b id="sAvg">0</b><span>1文の平均</span></div>
+    </div>
+    <div class="bar" id="bar"><i id="barIn" style="width:0"></i></div>
+    <p class="note" id="targetMsg"></p>
+  </section>
+
+  <section>
+    <h2>見出しごとの分量</h2>
+    <ul class="outline" id="outline"></ul>
+  </section>
+
+  <section>
+    <h2>気になる点 <span class="note" id="issueN"></span></h2>
+    <div id="issues"></div>
+  </section>
+</div>
+<footer class="foot"><div class="wrap">© しいな</div></footer>
+
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id);};
+  function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+  var KEY='shiina-writing-check-demo';
+  var YURE=[['出来る','できる'],['下さい','ください'],['頂く','いただく'],['致します','いたします'],['事が','ことが'],['時は','ときは'],['様々','さまざま'],['沢山','たくさん'],['全て','すべて'],['予め','あらかじめ'],['又は','または'],['更に','さらに'],['易い','やすい'],['分かる','わかる']];
+  var HEAD=/^(#{2,3})\s*(.+)$|^[■◆●]\s*(.+)$|^【(.+)】\s*$/;
+  function count(s){return s.replace(/[\s　]/g,'').length;}
+  function sentences(text){
+    var body=text.split('\n').filter(function(l){return !HEAD.test(l.trim());}).join('\n');
+    return body.replace(/([。！？!?])/g,'$1\n').split(/\n+/).map(function(s){return s.trim();}).filter(function(s){return count(s)>0;});
+  }
+  function bodyText(text){return text.split('\n').map(function(l){var m=l.trim().match(HEAD);return m?(m[2]||m[3]||m[4]):l;}).join('\n');}
+  function render(){
+    var text=$('src').value, target=parseInt($('target').value,10)||0, maxlen=parseInt($('maxlen').value,10)||80;
+    try{localStorage.setItem(KEY,text);}catch(e){}
+    var chars=count(bodyText(text)), ss=sentences(text);
+    $('sChars').textContent=chars.toLocaleString(); $('sRaw').textContent=text.length.toLocaleString();
+    $('sSent').textContent=ss.length; $('sAvg').textContent=ss.length?Math.round(ss.reduce(function(a,s){return a+count(s);},0)/ss.length):0;
+    var pct=target?Math.min(100,chars/target*100):0;
+    $('barIn').style.width=pct+'%'; $('bar').className='bar'+(target&&chars>target*1.1?' over':'');
+    $('targetMsg').textContent=!target?'':chars>=target?('目標より '+(chars-target).toLocaleString()+' 文字多いです（目標の'+Math.round(chars/target*100)+'%）'):('目標まであと '+(target-chars).toLocaleString()+' 文字です（目標の'+Math.round(chars/target*100)+'%）');
+    // outline
+    var secs=[{t:'（導入）',lv:2,c:0}];
+    text.split('\n').forEach(function(l){var m=l.trim().match(HEAD); if(m){secs.push({t:m[2]||m[3]||m[4],lv:(m[1]&&m[1].length===3)?3:2,c:0});} else secs[secs.length-1].c+=count(l);});
+    if(!secs[0].c&&secs.length>1)secs.shift();
+    $('outline').innerHTML=text.trim()?secs.map(function(s){return '<li class="h'+s.lv+'"><b style="font-weight:'+(s.lv===2?700:400)+'">'+esc(s.t)+'</b><span>'+s.c.toLocaleString()+' 文字</span></li>';}).join(''):'<li class="note">原稿を入れると見出しごとの文字数が出ます</li>';
+    // issues
+    var out=[];
+    ss.forEach(function(s){ if(count(s)>maxlen)out.push('<div class="issue"><span class="k long">長い文</span>'+count(s)+'文字：<q>'+esc(s.length>60?s.slice(0,60)+'…':s)+'</q></div>'); });
+    YURE.forEach(function(p){
+      var a=text.split(p[0]).length-1, b=text.split(p[1]).length-1;
+      if(a&&b)out.push('<div class="issue"><span class="k">表記ゆれ</span><q>'+esc(p[0])+'</q>（'+a+'回）と<q>'+esc(p[1])+'</q>（'+b+'回）が混在しています</div>');
+    });
+    var run=1;
+    for(var i=1;i<ss.length;i++){
+      var e1=(ss[i].match(/(.{2})[。！？!?]?$/)||[])[1], e0=(ss[i-1].match(/(.{2})[。！？!?]?$/)||[])[1];
+      if(e1&&e1===e0){run++; if(run===3)out.push('<div class="issue"><span class="k end">文末の連続</span>「〜'+esc(e1)+'」で終わる文が3回以上続いています：<q>'+esc(ss[i].length>40?ss[i].slice(0,40)+'…':ss[i])+'</q></div>');} else run=1;
+    }
+    $('issues').innerHTML=out.join('')||'<p class="note">'+(text.trim()?'気になる点は見つかりませんでした。':'原稿を入れるとチェック結果が出ます。')+'</p>';
+    $('issueN').textContent=out.length?'（'+out.length+'件）':'';
+  }
+  ['src','target','maxlen'].forEach(function(id){$(id).addEventListener('input',render);});
+  $('sample').addEventListener('click',function(){
+    $('src').value=['冬の休日は、少し早起きして近所のカフェでモーニングを楽しむのがおすすめです。','','## 朝のカフェが心地よい理由','朝のカフェは人が少なく、静かな時間を過ごす事ができます。窓ぎわの席に座ると、やわらかい日差しが入ってきて、温かい飲み物を飲みながらぼんやりしているだけで気持ちが整っていくのを感じることができるので、平日の疲れをリセットしたい人にはとてもおすすめできる過ごし方だと思います。','','## 楽しみ方のコツ','読みたかった本を1冊持っていくのがおすすめです。','スマートフォンは鞄にしまっておくのがおすすめです。','季節限定のメニューを選ぶのもおすすめです。','','### 予算の目安','ドリンクとトーストのセットで、600〜900円ほどが目安です。予算に合わせて色々なお店を試せるのが魅力です。お気に入りのお店が見つかったら、通ってみて下さい。','','## まとめ','いつもより少し早く起きるだけで、休日の満足度は大きく変わります。今度の週末は、ぜひ試してみてください。'].join('\n');
+    render();
+  });
+  $('copy').addEventListener('click',function(){
+    var t=bodyText($('src').value);
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){$('msg').textContent='見出し記号を外した本文をコピーしました。';},function(){$('msg').textContent='コピーできませんでした。';});}
+    else $('msg').textContent='このブラウザではコピーに対応していません。';
+  });
+  $('clear').addEventListener('click',function(){ $('src').value=''; $('msg').textContent=''; render(); });
+  try{$('src').value=localStorage.getItem(KEY)||'';}catch(e){}
+  render();
+})();
+</script>
+
+<div class="wrap"><p class="note" style="margin:24px 0 32px">これは動作確認用のデモです。実際の納品では、ご要望に合わせて項目や見た目を調整します。</p></div>
+</body>
+</html>
